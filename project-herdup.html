@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HerdUp App | Sheena Vaghela</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF8F1'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' fill='%234A6642' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 
@@ -23,98 +23,45 @@
 
 <main>
 
-  <section class="detail-hero">
+  <section class="cs-hero">
     <div class="wrap-narrow">
-      <a class="back-link reveal in" href="index.html#work"><span class="arrow">→</span> Back to all work</a>
-      <span class="case-tag reveal in">UX Designer, Usability Researcher</span>
-      <h1 class="reveal in" style="margin-top:14px;">HerdUp App</h1>
-      <p class="intro reveal in">HerdUp is a mobile app for HornsLink, UT’s student organization platform, which I worked on through Texas Convergent. It brings HornsLink to students’ phones with a more intuitive interface, helping them easily discover organizations, RSVP to events, and engage with campus life.</p>
-
-      <div class="meta-grid reveal in">
-        <div class="meta-item">
-          <div class="label">Organization</div>
-          <div class="value">Texas Convergent</div>
-        </div>
-        <div class="meta-item">
-          <div class="label">Project Timeline</div>
-          <div class="value">September – December 2025</div>
-        </div>
-        <div class="meta-item">
-          <div class="label">Role</div>
-          <div class="value">UX Designer, Usability Researcher</div>
-        </div>
-        <div class="meta-item">
-          <div class="label">Team</div>
-          <div class="value">
-            <div>Cross-functional team: 4 designers, 8 engineers, 2 product members</div>
-          </div>
-        </div>
+      <a class="cs-back" href="index.html#work" aria-label="Back to all work">←</a>
+      <span class="case-tag">HerdUp App</span>
+      <h1>Bringing UT’s student org platform to students’ phones</h1>
+      <div class="cs-chips">
+        <div class="cs-chip"><span class="label">Role</span><span class="value">UX Designer, Usability Researcher</span></div>
+        <div class="cs-chip"><span class="label">Timeline</span><span class="value">September – December 2025</span></div>
+        <div class="cs-chip"><span class="label">Team</span><span class="value">4 designers, 8 engineers, 2 product members</span></div>
+        <div class="cs-chip"><span class="label">Organization</span><span class="value">Texas Convergent</span></div>
       </div>
-      <dl class="summary-block reveal in">
-        <div class="summary-row"><dt>Problem</dt><dd>HornsLink’s weak mobile experience and complex navigation make it hard for students, especially freshmen and transfers, to find organizations that match their interests.</dd></div>
-        <div class="summary-row"><dt>My role</dt><dd>As a UX designer on the Texas Convergent team, I worked on HerdUp from research through MVP design and usability testing. I finalized the onboarding screens and designed the home, organization discovery, organization profile, and user profile screens.</dd></div>
-        <div class="summary-row"><dt>What I did</dt><dd>Survey of UT students (quantitative + open-ended) · 3 user archetypes · low-fi wireframes → high-fi designs · component library · usability tests with 3 participants</dd></div>
-        <div class="summary-row"><dt>Key decision</dt><dd>Lead with interest-based discovery instead of search, because 88% of respondents found organizations through scattered channels, and new students often don’t know what to search for yet.</dd></div>
-        <div class="summary-row"><dt>Outcome</dt><dd>Designed the HerdUp MVP (onboarding, home, discovery, organization profiles, and user profiles) plus a component library. The MVP hasn’t launched yet. In usability testing, all 3 participants found their RSVP’d events right away, and 2 of 3 said HerdUp was faster or easier to use than HornsLink. We then refined button labels, added an “open to everyone” filter, and moved “My Orgs” to the top.</dd></div>
-        <div class="summary-row"><dt>Success metrics</dt><dd>Discovery-to-RSVP conversion · freshman involvement rate (new students joining at least one organization) · time to find a matching organization<span class="metric-note">Metrics we defined to measure success, not results achieved yet.</span></dd></div>
-      </dl>
     </div>
   </section>
 
   <section class="hero-visual">
-    <div class="wrap reveal">
+    <div class="wrap">
       <div class="carousel" data-carousel>
         <div class="carousel-track">
-          <figure class="carousel-slide"><img src="images/4GykIM4PdehV7QNKYyIyMBAzZs8.png" alt="HerdUp app mobile screen"></figure>
+          <figure class="carousel-slide"><img src="images/4GykIM4PdehV7QNKYyIyMBAzZs8.png" alt="HerdUp app home screen"></figure>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="wrap reveal scroll-demo-wrap">
-    <div class="scroll-demo">
-      <img src="images/herdup-screen-only.png" alt="HerdUp home screen, auto-scrolling to show organizations and events" style="--scroll-amount:-188px;">
-    </div>
-    <span class="scroll-demo-caption">The home feed, scrolled</span>
-  </div>
-
   <div class="wrap-narrow">
 
-    <section class="content-section reveal">
-      <h2>Challenge</h2>
-      <p>HornsLink is UT's main platform for discovering student organizations and events, but its poor mobile experience and complex navigation make it difficult for students, especially freshmen and transfers, to quickly find organizations that align with their interests, creating barriers when first getting involved on campus.</p>
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">01</span><h2>Context</h2></div>
+      <p class="cs-lead">HornsLink is UT’s main platform for finding student organizations and events. On a phone, it’s hard to use.</p>
+      <p>HerdUp is a mobile app for HornsLink, which I worked on through Texas Convergent. It brings HornsLink to students’ phones with a more intuitive interface, helping them easily discover organizations, RSVP to events, and engage with campus life.</p>
+      <p>As a UX designer on the team, I worked on HerdUp from research through MVP design and usability testing. I finalized the onboarding screens and designed the home, organization discovery, organization profile, and user profile screens. Along the way, we ran a survey of UT students with quantitative and open-ended questions, defined 3 user archetypes, moved from low-fi wireframes to high-fi designs, built a component library, and ran usability tests with 3 participants.</p>
     </section>
-
-    <section class="content-section reveal">
-      <h2>Outcome</h2>
-      <p>We designed an MVP of the HornsLink mobile app, built around how students actually find organizations: interest-based discovery, clearer organization profiles, and a shorter path from discovering an organization to exploring its events and RSVPing.</p>
-      <p><strong>Usability test results:</strong> We tested the designs with 3 UT students across six tasks: first impressions, finding orgs by interest, finding your orgs’ events, finding events open to everyone, finding events you’ve RSVP’d to, and exploring all orgs.</p>
-      <ul class="conclusion-list">
-        <li><strong>What worked:</strong> all 3 found their RSVP’d events right away and liked seeing events open to everyone on the home page. 2 of 3 said HerdUp was faster or easier to navigate than HornsLink, and 2 said they’d keep using it as sophomores.</li>
-        <li><strong>Labels caused confusion:</strong> one participant read “My Orgs” as recommended orgs rather than ones they’d joined, and another said the wording for upcoming events vs. “My Org Events” needed fixing.</li>
-        <li><strong>Browsing beats searching:</strong> 2 of 3 started from categories rather than search, so category names need to match the orgs UT actually has (for example, “Animals” → “Nature”).</li>
-        <li><strong>Finding everything:</strong> participants wanted a way to see all orgs, a filter for orgs open to everyone, and search that covers events as well as orgs.</li>
-        <li><strong>Reminders over announcements:</strong> one participant wanted notifications like “happening in 30 minutes” instead of general announcements.</li>
-      </ul>
-      <p><strong>What we changed after testing:</strong></p>
-      <ul class="conclusion-list">
-        <li><strong>Clearer UX writing:</strong> renamed buttons and labels, including the events toggle, so it’s obvious what each one does.</li>
-        <li><strong>An “open to everyone” filter:</strong> so students can find orgs they can join without scrolling through every listing.</li>
-        <li><strong>A clearer hierarchy:</strong> moved “My Orgs” to the top of the home page, so the orgs students already belong to come first.</li>
-      </ul>
-    </section>
-
-    <section class="content-section reveal">
-      <h2>Process</h2>
-
-      <div class="process-block">
-        <h3>Collaborating with Stakeholders to Prioritize Features</h3>
-        <p>We met regularly with our client and stakeholders to align on goals, review design directions, and prioritize features. Each iteration included internal critique with our design lead before presenting updates, ensuring feedback was incorporated early and consistently throughout the design process.</p>
-      </div>
-
-      <div class="process-block">
-        <h3>User Research</h3>
-        <p>We conducted surveys with UT students to understand how they discover organizations and engage with campus life, using a mix of quantitative questions and open-ended responses. Key insights included:</p>
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">02</span><h2>Problem</h2></div>
+      <p class="cs-lead">Freshmen and transfers struggle to find organizations that match their interests.</p>
+      <p>HornsLink’s weak mobile experience and complex navigation make it difficult for students, especially freshmen and transfers, to quickly find organizations that align with their interests. That creates barriers right when they’re first getting involved on campus.</p>
+      <p class="cs-lead">Students find organizations everywhere except one place.</p>
+      <p>We surveyed UT students to understand how they discover organizations and engage with campus life, using a mix of quantitative questions and open-ended responses.</p>
+      <figure class="cs-fig">
         <div class="stat-row">
           <div class="stat-card">
             <span class="stat-num">88%</span>
@@ -129,12 +76,12 @@
             <p>and "networking" emerged as the primary motivators for joining organizations, over any single organization's mission.</p>
           </div>
         </div>
-        <p>These insights informed design decisions around personalized discovery and pathways that support both efficient exploration and stronger community connection.</p>
-      </div>
-
-      <div class="process-block">
-        <h3>User Archetypes &amp; Needs</h3>
-        <p>We synthesized research into core user groups to guide design decisions:</p>
+        <figcaption><span class="cs-fignum">Fig. 1</span> Key insights from the student survey.</figcaption>
+      </figure>
+      <p>These insights pointed us toward personalized discovery, and toward pathways that support both efficient exploration and stronger community connection.</p>
+      <p class="cs-lead">Three kinds of students, three different needs.</p>
+      <p>We synthesized the research into core user groups to guide our design decisions.</p>
+      <figure class="cs-fig">
         <div class="persona-grid">
           <div class="persona-card">
             <h4>Students New to Campus Life</h4>
@@ -149,11 +96,37 @@
             <p>Need a simple, effective way to reach the right audience and increase visibility among students who may not discover them otherwise.</p>
           </div>
         </div>
-      </div>
-
-      <div class="process-block">
-        <h3>Exploring Onboarding and Discovery Flows for Campus Involvement</h3>
-        <p>We started with low-fidelity wireframes to explore initial onboarding and discovery flows. As we tested early concepts, we iterated on the designs and shifted focus toward simplifying navigation and strengthening the path from discovery to engagement, particularly around organization profiles and RSVPs. This helped clarify key user journeys before moving into higher fidelity design.</p>
+        <figcaption><span class="cs-fignum">Fig. 2</span> User archetypes and what each one needs.</figcaption>
+      </figure>
+    </section>
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">03</span><h2>Solution</h2></div>
+      <p class="cs-lead">Lead with interests, not search.</p>
+      <p>88% of respondents found organizations through scattered channels, and new students often don’t know what to search for yet. So we built HerdUp around how students actually find organizations: interest-based discovery, clearer organization profiles, and a shorter path from discovering an organization to exploring its events and RSVPing.</p>
+      <p>We started with low-fidelity wireframes to explore onboarding and discovery flows. As we tested early concepts, we shifted focus toward simplifying navigation and strengthening the path from discovery to engagement, especially around organization profiles and RSVPs. That clarified the key journeys before we moved into higher fidelity.</p>
+      <p>In high fidelity, I finalized the onboarding screens and designed the home page, organization discovery page, organization profile page, and user profile page, with an emphasis on clarity, hierarchy, and usability to reduce cognitive load.</p>
+      <figure class="cs-fig">
+        <div class="scroll-demo-wrap">
+          <div class="scroll-demo">
+            <img src="images/herdup-screen-only.png" alt="HerdUp home screen, auto-scrolling to show organizations and events" style="--scroll-amount:-188px;">
+          </div>
+        </div>
+        <figcaption><span class="cs-fignum">Fig. 3</span> The home feed, scrolled.</figcaption>
+      </figure>
+      <p class="cs-lead">It needed to feel like part of HornsLink and UT, not a new product to learn.</p>
+      <p>We built on the existing UT brand, extending its colors with accessible feedback states, and switched to DM Sans so organization names and event details stay readable on a phone. We also made standardized components for the pieces students see over and over while browsing: organization cards, event listings, and RSVP actions.</p>
+    </section>
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">04</span><h2>Testing</h2></div>
+      <p class="cs-lead">We put the designs in front of 3 UT students.</p>
+      <p>Each participant worked through six tasks: first impressions, finding orgs by interest, finding your orgs’ events, finding events open to everyone, finding events you’ve RSVP’d to, and exploring all orgs.</p>
+      <ul class="conclusion-list">
+        <li><strong>What worked:</strong> all 3 found their RSVP’d events right away and liked seeing events open to everyone on the home page. 2 of 3 said HerdUp was faster or easier to navigate than HornsLink, and 2 said they’d keep using it as sophomores.</li>
+        <li><strong>Labels caused confusion:</strong> one participant read “My Orgs” as recommended orgs rather than ones they’d joined, and another said the wording for upcoming events vs. “My Org Events” needed fixing.</li>
+        <li><strong>Browsing beats searching:</strong> 2 of 3 started from categories rather than search, so category names need to match the orgs UT actually has (for example, “Animals” → “Nature”).</li>
+        <li><strong>Finding everything:</strong> participants wanted a way to see all orgs, a filter for orgs open to everyone, and search that covers events as well as orgs.</li>
+        <li><strong>Reminders over announcements:</strong> one participant wanted notifications like “happening in 30 minutes” instead of general announcements.</li>
+      </ul>
         <div class="quote-grid">
           <div class="quote-card">
             <p>HerdUp is faster and more convenient.</p>
@@ -164,21 +137,17 @@
             <span class="quote-source">Usability test participant (from session notes)</span>
           </div>
         </div>
-      </div>
-
-      <div class="process-block">
-        <h3>Designing Intuitive Interfaces for Finding and Joining Campus Organizations</h3>
-        <p>I contributed to finalizing onboarding screens and designing key surfaces including the home page, organization discovery page, organization profile page, and user profile page. The high-fidelity designs emphasize clarity, hierarchy, and usability to reduce cognitive load and make campus involvement easier to navigate.</p>
-      </div>
-
-      <div class="process-block">
-        <h3>Establishing a Consistent and Accessible Visual System for Campus Platforms</h3>
-        <p>HerdUp needed to feel like part of HornsLink and UT, not a separate product students would have to learn. We built on the existing UT brand, extending its colors with accessible feedback states, and switched to DM Sans so organization names and event details stay readable on a phone. We also made standardized components for the pieces students see over and over while browsing on mobile: organization cards, event listings, and RSVP actions.</p>
-      </div>
+      <p class="cs-lead">Then we fixed what tripped them up.</p>
+      <ul class="conclusion-list">
+        <li><strong>Clearer UX writing:</strong> renamed buttons and labels, including the events toggle, so it’s obvious what each one does.</li>
+        <li><strong>An “open to everyone” filter:</strong> so students can find orgs they can join without scrolling through every listing.</li>
+        <li><strong>A clearer hierarchy:</strong> moved “My Orgs” to the top of the home page, so the orgs students already belong to come first.</li>
+      </ul>
     </section>
-
-    <section class="content-section reveal">
-      <h2>Prioritization &amp; tradeoffs</h2>
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">05</span><h2>Tradeoffs</h2></div>
+      <p class="cs-lead">We designed the full MVP scope, then used testing to refine it instead of trimming it.</p>
+      <p>We met regularly with our client and stakeholders to align on goals, review design directions, and prioritize features. Each iteration included internal critique with our design lead before presenting updates, so feedback was incorporated early and consistently.</p>
       <ul class="conclusion-list">
         <li><strong>Built first:</strong> interest-based discovery, organization profiles, and the RSVP path. Early testing moved our focus from broad onboarding to the path from discovery to engagement.</li>
         <li><strong>Scope:</strong> nothing was cut. We designed the full planned MVP scope, then used testing to refine it rather than trim it.</li>
@@ -186,10 +155,15 @@
         <li><strong>Working with product and engineering:</strong> I worked with the product team to run usability testing, and with engineers to turn the designs into a functional MVP.</li>
       </ul>
     </section>
-
-    <section class="content-section reveal">
-      <h2>Conclusion</h2>
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">06</span><h2>Result</h2></div>
+      <p class="cs-lead">The HerdUp MVP is designed, and it hasn’t launched yet.</p>
+      <p>We designed the MVP, covering onboarding, home, discovery, organization profiles, and user profiles, plus a component library. In usability testing, all 3 participants found their RSVP’d events right away, and 2 of 3 said HerdUp was faster or easier to use than HornsLink. We then refined button labels, added an “open to everyone” filter, and moved “My Orgs” to the top.</p>
       <p>HerdUp rethinks how students discover and engage with organizations on campus, built around the needs of new students, interest-based seekers, and organization representatives. These designs provide a foundation for further iterations and testing with real students.</p>
+      <div class="cs-chip cs-metrics">
+        <span class="label">Success metrics we defined, not results yet</span>
+        <div class="cs-tags"><span class="value">Discovery-to-RSVP conversion</span><span class="value">Freshman involvement rate (new students joining at least one organization)</span><span class="value">Time to find a matching organization</span></div>
+      </div>
     </section>
 
   </div>
