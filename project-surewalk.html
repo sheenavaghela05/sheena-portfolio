@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sure Walk App | Sheena Vaghela</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF8F1'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' fill='%234A6642' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 
@@ -13,10 +13,16 @@
   <div class="nav">
     <a class="nav-name" href="index.html" aria-label="Sheena Vaghela, home"><span class="nav-mark" aria-hidden="true">sv</span></a>
     <div class="nav-links">
-      <a href="index.html">Home</a>
+      <a href="index.html#work">Work</a>
       <a href="about.html">About</a>
-      <a href="resume-sheena-vaghela.pdf" target="_blank" rel="noopener">Resume</a>
-      <a class="btn" href="https://www.linkedin.com/in/sheena-vaghela" target="_blank" rel="noopener">LinkedIn</a>
+      <div class="nav-contact">
+        <button class="nav-contact-btn" type="button" aria-haspopup="true" aria-expanded="false">Contact</button>
+        <div class="nav-menu">
+          <a href="mailto:sheenavaghela@utexas.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>sheenavaghela@utexas.edu</a>
+          <a href="resume-sheena-vaghela.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Resume</a>
+          <a href="https://www.linkedin.com/in/sheena-vaghela" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M11.5 10.5V16"/></svg>LinkedIn</a>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -32,7 +38,7 @@
         <div class="cs-chip"><span class="label">Role</span><span class="value">UX Researcher, UX Designer, Content Writer</span></div>
         <div class="cs-chip"><span class="label">Timeline</span><span class="value">February 2025 – Present</span></div>
         <div class="cs-chip"><span class="label">Team</span><span class="value">4 designers, 1 product lead, 5 engineers</span></div>
-        <div class="cs-chip"><span class="label">Status</span><span class="value">In progress, aiming to launch by end of Fall 2026</span></div>
+        <div class="cs-chip"><span class="label">Status</span><span class="value">In progress, aiming to launch in early 2027</span></div>
       </div>
     </div>
   </section>
@@ -51,8 +57,12 @@
 
     <section class="cs-section reveal">
       <div class="cs-label"><span class="cs-num">01</span><h2>Context</h2></div>
-      <p class="cs-lead">Sure Walk gets UT students, faculty, and staff home safely at night. Requesting a ride still means filling out a Google Form.</p>
-      <p>Sure Walk is a student-run safety service at the University of Texas at Austin that provides late-night rides. Riders request it through a Google Form rather than a dedicated app. Our team set out to explore how a mobile app could better support the Sure Walk experience, by addressing usability, communication, and coordination challenges for both riders and employees.</p>
+      <p class="cs-lead">Before I designed for Sure Walk, I was a rider waiting for one.</p>
+      <p>Sure Walk is UT Austin’s student-run safety service. It gives people a ride home late at night, and I used it a lot my freshman year.</p>
+      <p>I’ve waited 45 minutes with no idea when my ride would come. I’ve been given wait times that turned out to be wrong. I’ve missed a ride. And once I cancelled a ride and they showed up anyway. I was already home.</p>
+      <p>The next year, I joined a team working on a better way. There was no app to open. Requesting a ride meant filling out a Google Form.</p>
+      <p class="cs-question">What would it take to make asking for a safe ride feel safe too?</p>
+      <p>Our team set out to explore how a mobile app could answer that, by improving usability, communication, and coordination for both riders and the people who get them home.</p>
       <div class="stat-row cs-stats-5">
         <div class="stat-card"><span class="stat-num">32</span><p>survey responses from UT students and Sure Walk staff</p></div>
         <div class="stat-card"><span class="stat-num">7</span><p>interviews with riders, drivers, navigators, and staff</p></div>
@@ -60,7 +70,7 @@
         <div class="stat-card"><span class="stat-num">4</span><p>recurring breakdown themes: awareness, communication, workflow coordination, and service transparency</p></div>
         <div class="stat-card"><span class="stat-num">200–300</span><p>ride requests on a rainy night</p></div>
       </div>
-      <p>I’m a UX researcher and designer on a cross-functional team of 4 designers, 1 product lead, and 5 engineers, working with UT Austin’s Parking &amp; Transportation Services. Here’s what I owned:</p>
+      <p>I’m a UX researcher and designer on a team of 4 designers, 1 product lead, and 5 engineers, working with UT Austin’s Parking &amp; Transportation Services. We designed together, talking through ideas and giving each other feedback as we went. Here’s my part in it:</p>
       <ul class="conclusion-list">
         <li>Redesigned the ride-request and safety workflows, iterating through usability tests with 3 sponsored users</li>
         <li>Redesigned onboarding and core UI flows, informed by user interviews and cohort analysis that surfaced friction points</li>
@@ -69,12 +79,14 @@
         <li>Wrote Sure Walk’s tone-of-voice guide for app copy, and am applying it to the ride-status notifications (rider assigned, on the way, arrived, with a pickup time warning)</li>
       </ul>
     </section>
+
     <section class="cs-section reveal">
       <div class="cs-label"><span class="cs-num">02</span><h2>Problem</h2></div>
-      <p class="cs-lead">On a rainy night, dispatchers juggle 200–300 requests through a Google Sheet and a group chat.</p>
-      <p>Every ride involves riders, drivers, navigators, and dispatchers, each with different goals and pain points. The challenge was to understand where friction happened across these roles, in awareness, communication, and task flow, and to prioritize what would meaningfully improve safety, usability, and operational efficiency in a single app.</p>
-      <p class="cs-lead">For riders, the form gives no confirmation, no pickup estimate, and no warning before a ride is cancelled.</p>
-      <p>We walked through the Google Form experience step by step to pinpoint where riders lose visibility. The biggest gaps weren’t in submitting a request, but in everything that happens after.</p>
+      <p class="cs-lead">The form was the easy part. Then came the wait.</p>
+      <p>I had my own stories, but we needed more than mine. So our team booked rides and took them ourselves, then walked through the Google Form experience one step at a time, looking for the moment riders lose sight of their ride. It wasn’t the request. It was everything after it.</p>
+      <p class="cs-lead">After the form, everything depended on three phone calls.</p>
+      <p>First, a dispatcher is supposed to call to confirm the ride, usually with an estimated wait. Then a navigator calls when the vehicle is about two minutes away, and again when it arrives.</p>
+      <p>But the estimate could be wrong in either direction. A rider might hear 30 minutes and have someone show up right away, or wait much longer than they were told. And the two-minute call was often skipped.</p>
       <figure class="cs-fig">
         <div class="journey-steps journey-before">
           <div class="journey-step">
@@ -87,18 +99,21 @@
           </div>
           <div class="journey-step">
             <span class="step-num">3</span>
-            <p><strong>Wait blind</strong>No live status or pickup estimate once the form is sent.</p>
+            <p><strong>Wait for a call</strong>A dispatcher is supposed to confirm the ride and estimate the wait, but the estimate can be wrong.</p>
           </div>
           <div class="journey-step">
             <span class="step-num">4</span>
-            <p><strong>Miss the window</strong>If the rider isn't out within two minutes, the ride can be cancelled with no notice.</p>
+            <p><strong>Miss the window</strong>The two-minute call is often skipped. If the rider isn't out within two minutes, the ride can be cancelled with no notice.</p>
           </div>
         </div>
-        <figcaption><span class="cs-fignum">Fig. 1</span> Today’s rider journey, through the Google Form.</figcaption>
+        <figcaption><span class="cs-fignum">Fig. 1</span> Today’s rider journey, through a Google Form and phone calls.</figcaption>
       </figure>
-      <p class="cs-lead">So we went to everyone a ride depends on.</p>
-      <p>We surveyed UT students and current or former Sure Walk staff, interviewed riders, drivers, navigators, and staff, booked and rode Sure Walk ourselves in a Service Safari, and observed dispatchers during live shifts. Talking to non-users too surfaced early breakdowns in awareness, and consistent confusion about how requests were submitted and tracked through the Google Form. That shaped our decision to prioritize clarity in the request flow and end-to-end visibility across roles, rather than isolated UI fixes.</p>
-      <p>Because a single ride depends on several people doing their part, we looked at what each role needed from the system, so solving one group’s problem wouldn’t create a new one for another.</p>
+      <p>When a call was wrong or never came, riders had nowhere else to check.</p>
+      <p class="cs-question">So what was happening on the other side of that form?</p>
+      <p>We watched dispatchers during live shifts to find out. On a rainy night, they can get 200–300 requests, all coordinated through a Google Sheet and a group chat.</p>
+      <p class="cs-lead">One ride depends on a lot of people.</p>
+      <p>Riders, drivers, navigators, and dispatchers each have different goals and pain points. We surveyed UT students and current or former staff, and interviewed riders, drivers, navigators, and staff. We also heard from students who had never used Sure Walk.</p>
+      <p>Then we looked at what each group needed, so that fixing one group’s problem wouldn’t create a new one for another.</p>
       <figure class="cs-fig">
         <div class="persona-grid persona-grid-2">
           <div class="persona-card">
@@ -118,10 +133,10 @@
             <p>Need to know Sure Walk exists, who it's for, and how to request a ride before they're in a moment where they need one.</p>
           </div>
         </div>
-        <figcaption><span class="cs-fignum">Fig. 3</span> What each role needs from the system.</figcaption>
+        <figcaption><span class="cs-fignum">Fig. 2</span> What each role needs from the system.</figcaption>
       </figure>
-      <p class="cs-lead">The biggest trust gap wasn’t a missing feature. It was silence.</p>
-      <p>Affinity mapping across every user group uncovered recurring breakdowns in communication, workflow coordination, and service transparency. Underneath them was a trust gap in the system’s feedback loop, specifically around wait times.</p>
+      <p class="cs-lead">We went looking for missing features. We found silence.</p>
+      <p>When we mapped everything we’d heard, the same breakdowns kept coming up: people didn’t know about the service, couldn’t reach each other, and couldn’t see what was going on.</p>
       <figure class="cs-fig">
         <div class="affinity-map">
           <div class="affinity-col">
@@ -146,9 +161,10 @@
             <div class="affinity-note">Riders can't tell if a request was received</div>
           </div>
         </div>
-        <figcaption><span class="cs-fignum">Fig. 2</span> Affinity map of research findings, grouped into four themes.</figcaption>
+        <figcaption><span class="cs-fignum">Fig. 3</span> Affinity map of research findings, grouped into four themes.</figcaption>
       </figure>
-        <div class="quote-grid">
+      <p>Underneath all of it was a trust gap, and it was widest around wait times. Two riders put it best:</p>
+      <div class="quote-grid">
           <div class="quote-card">
             <p>No idea when the driver will arrive.</p>
             <span class="quote-source">Sure Walk rider</span>
@@ -158,12 +174,14 @@
             <span class="quote-source">Sure Walk rider</span>
           </div>
         </div>
+      <p>That changed our direction. Instead of polishing the interface, we focused on a clear request flow and on keeping every role in the loop from start to finish.</p>
     </section>
+
     <section class="cs-section reveal">
       <div class="cs-label"><span class="cs-num">03</span><h2>Solution</h2></div>
-      <p class="cs-lead">Tell riders what’s happening, and what happens next.</p>
-      <p>We turned the recurring pain points into “How might we” questions, which reframed them as design opportunities and helped us focus on the most impactful breakdowns first: request clarity, coordination between roles, and friction in ride scheduling.</p>
-        <div class="hmw-grid">
+      <p class="cs-question">How do you design for the part where nothing seems to be happening?</p>
+      <p>We turned the pain points into “How might we” questions, starting with the breakdowns that hurt most: unclear requests, poor coordination between roles, and friction in scheduling a ride.</p>
+      <div class="hmw-grid">
           <div class="hmw-card">
             <span class="hmw-tag">HMW</span>
             <p>Give riders a clear sense of when their ride will actually arrive?</p>
@@ -177,15 +195,18 @@
             <p>Help dispatchers and drivers coordinate without relying on side channels?</p>
           </div>
         </div>
-      <p>Each priority traces back to a specific finding, which gave the team a shared rationale for what to build first.</p>
-        <ul class="conclusion-list">
+      <p class="cs-lead">Our answer: tell riders what’s happening, and what happens next.</p>
+      <p>Each priority came straight from something we’d heard, so the team always knew why we were building it.</p>
+      <ul class="conclusion-list">
           <li><strong>Riders couldn't tell when pickup would happen</strong> → real-time wait estimates and ride status.</li>
           <li><strong>Requests were cancelled without warning</strong> → proactive notifications before and after a ride changes.</li>
           <li><strong>Staff relied on side channels</strong> → a shared request view connecting dispatchers, drivers, and navigators.</li>
           <li><strong>Many students had never heard of the service</strong> → a clear, discoverable entry point in place of a buried form link.</li>
         </ul>
-      <p class="cs-lead">Our key decision: design the rider experience first, built around real-time wait times and ride status.</p>
-      <p>Riders not knowing when pickup would happen was the biggest trust gap in the research. As a team, we sketched concepts for key features, aligned on directions, and turned them into low-fidelity wireframes to explore structure, core functionality, and primary flows. We tested the first wave of high-fidelity designs with 3 sponsored users, and we’re iterating on flows and visual direction based on what we learned.</p>
+      <p class="cs-lead">We started with the rider.</p>
+      <p>Not knowing when pickup would happen was the biggest trust gap in our research, so real-time wait times and ride status became the center of the design.</p>
+      <p>As a team, we sketched key features, agreed on a direction, and built low-fidelity wireframes to work out the structure and main flows. Then we moved to high fidelity and tested with 3 sponsored users.</p>
+      <p>That early round showed us something was missing: riders needed alerts about their ride. We designed them during testing and went through many iterations before landing on the current version.</p>
       <figure class="cs-fig">
         <div class="proto-demos">
           <figure class="proto-demo">
@@ -208,20 +229,23 @@
             <figcaption>Adding riders to a group ride</figcaption>
           </figure>
         </div>
-        <figcaption><span class="cs-fignum">Fig. 4</span> Two flows from the high-fidelity prototype: booking a ride, and adding riders to a group ride.</figcaption>
+        <figcaption><span class="cs-fignum">Fig. 4</span> Two flows from the high-fidelity prototype: booking a ride, and adding riders to a group ride. These screens came before the content guide, so they still say “Book.”</figcaption>
       </figure>
     </section>
+
     <section class="cs-section reveal">
       <div class="cs-label"><span class="cs-num">04</span><h2>Tradeoffs</h2></div>
-      <p class="cs-lead">We built the rider flow first, and moved staff tools to next.</p>
+      <p class="cs-lead">Starting with riders meant staff tools had to wait.</p>
       <ul class="conclusion-list">
         <li><strong>Built first:</strong> the rider flow (requesting a ride, seeing the wait time, and getting status updates), because that’s where the research showed trust breaking down.</li>
         <li><strong>Next:</strong> an admin dashboard for Sure Walk staff, which we’re designing now that the rider side has been tested. We mapped staff needs early so the dashboard builds on that research.</li>
         <li><strong>Why:</strong> Parking &amp; Transportation Services, our client, made the rider experience its main focus, and riders were the group feeling the most visible pain in our research.</li>
         <li><strong>Working with engineering:</strong> I partnered with engineers to document specs, interaction states, and edge cases, and adjusted designs to fit technical constraints.</li>
       </ul>
-      <p class="cs-lead">Group rides went from adding riders one by one to a join code.</p>
-      <p>Group rides came out of a pain point from our user interviews: people riding as a group would sometimes get split into different vehicles, even when they were leaving from the same pickup spot for the same destination. The feature puts everyone on one booking so they can ride together.</p>
+      <p class="cs-lead">Then came the group ride problem.</p>
+      <p>In our interviews, we heard that people riding together sometimes got split into different vehicles, even when they were leaving from the same spot for the same place.</p>
+      <p class="cs-question">How do you keep a group together?</p>
+      <p>We put everyone on one booking. Figuring out how people should join that booking took a few tries.</p>
       <figure class="cs-fig">
         <div class="carousel" data-carousel>
           <div class="carousel-track">
@@ -230,9 +254,9 @@
         </div>
         <figcaption><span class="cs-fignum">Fig. 5</span> An early sketch of the group ride flow.</figcaption>
       </figure>
-      <p>The feature changed between the sketch and the high-fidelity prototype. In the sketch, riders could add others or join a group with a code. In the prototype, the group leader adds each rider by UT EID. Since then, the design has moved to a join code instead.</p>
-        <span class="journey-row-label">Sketch</span>
-        <div class="journey-steps journey-before">
+      <p>In the sketch, riders could add others or join with a code. In the high-fidelity prototype, a group leader added each rider by UT EID.</p>
+      <span class="journey-row-label">Sketch</span>
+      <div class="journey-steps journey-before">
           <div class="journey-step">
             <span class="step-num">1</span>
             <p><strong>Group ride button</strong>A group ride button sat next to “Book a Ride.”</p>
@@ -242,8 +266,8 @@
             <p><strong>Add riders or join a group</strong>A Group Rides screen offered “Add riders” and a “Join Group” code field.</p>
           </div>
         </div>
-        <span class="journey-row-label" style="margin-top:20px;">High fidelity</span>
-        <div class="journey-steps">
+      <span class="journey-row-label" style="margin-top:20px;">High fidelity</span>
+      <div class="journey-steps">
           <div class="journey-step">
             <span class="step-num">1</span>
             <p><strong>“Add Riders” on the booking panel</strong>An “Add Riders” button sits next to “Book a ride” and opens “Your Group Ride.”</p>
@@ -253,19 +277,23 @@
             <p><strong>Leader adds riders by UT EID</strong>The leader is marked with a crown, a counter shows riders out of 4, and each rider is added by UT EID and name, with a button to remove them.</p>
           </div>
         </div>
-        <span class="journey-row-label" style="margin-top:20px;">Current direction</span>
-        <div class="journey-steps">
+      <p class="cs-lead">But what if someone in the group doesn’t have a UT EID?</p>
+      <p>You don’t have to be a student with a UT EID to get a Sure Walk. Asking for one could leave out people the service is there for. So we switched to a join code that anyone in the group can use.</p>
+      <span class="journey-row-label" style="margin-top:20px;">Current direction</span>
+      <div class="journey-steps">
           <div class="journey-step">
             <span class="step-num">1</span>
             <p><strong>Join with a code</strong>Instead of the leader adding each rider by UT EID, riders join the group ride with a code.</p>
           </div>
         </div>
     </section>
+
     <section class="cs-section reveal">
       <div class="cs-label"><span class="cs-num">05</span><h2>Content design</h2></div>
-      <p class="cs-lead">Every message should tell riders what is happening and what happens next.</p>
-      <p>Riders open Sure Walk late at night, often alone, and often anxious. The research showed that the biggest trust gap wasn’t a missing feature, it was silence: riders had “no idea when the driver will arrive,” and one rider’s request was cancelled without any notification. So I wrote a tone-of-voice guide to close that gap in every message.</p>
-        <div class="persona-grid">
+      <p class="cs-lead">If silence was the problem, words had to be part of the fix.</p>
+      <p>Riders open Sure Walk late at night, often alone, and often anxious. One had “no idea when the driver will arrive.” Another’s request was cancelled without any notification.</p>
+      <p>So I wrote a tone-of-voice guide. Its one job is to make sure every message tells riders what is happening and what happens next.</p>
+      <div class="persona-grid">
           <div class="persona-card">
             <h4>Transparent</h4>
             <p>Always explain changes, including cancellations, and tell riders about the next step in the ride early.</p>
@@ -279,7 +307,8 @@
             <p>State facts steadily, even when a ride is delayed or cancelled.</p>
           </div>
         </div>
-      <p>The voice stays the same, but the tone shifts with what the rider is going through. Each moment has its own goal.</p>
+      <p class="cs-question">What does a rider need to hear right now?</p>
+      <p>The voice stays the same, but the answer changes with each moment of the ride.</p>
       <figure class="cs-fig">
         <div class="voice-moments">
           <div class="voice-moment">
@@ -305,8 +334,10 @@
         </div>
         <figcaption><span class="cs-fignum">Fig. 6</span> The tone shifts with each moment of the ride.</figcaption>
       </figure>
-      <p>I aligned terminology with Parking &amp; Transportation Services’ existing materials where it helped, and swapped in plainer words where it didn’t, so the app reads easily on a phone screen.</p>
-        <div class="term-table">
+      <p class="cs-lead">Even single words needed a decision.</p>
+      <p>I matched Parking &amp; Transportation Services’ wording where it helped, and chose plainer words where it didn’t, so everything reads easily on a phone screen.</p>
+      <p>“Book” is a good example. Our earlier screens said “Book a ride,” but rides are on demand and aren’t guaranteed for a set time. Because of the guide, the app will now say “Request” instead.</p>
+      <div class="term-table">
           <div class="term-row term-head"><span>Use</span><span>Avoid</span><span>Why</span></div>
           <div class="term-row"><span>Sure Walk</span><span>SURE Walk, Surewalk, SureWalk</span><span>Matches how PTS writes the name today.</span></div>
           <div class="term-row"><span>Request</span><span>Book, order, reserve, schedule</span><span>Matches PTS’s wording, and is honest that rides are on demand, not guaranteed for a set time.</span></div>
@@ -314,8 +345,8 @@
           <div class="term-row"><span>Pickup, drop-off</span><span>Origin, destination, location A/B</span><span>Plain language that matches the ride apps students already use.</span></div>
           <div class="term-row"><span>Wait time</span><span>ETA, queue time</span><span>Plain language, always framed as an estimate.</span></div>
         </div>
-      <p>And a few writing rules keep every screen consistent:</p>
-        <ul class="conclusion-list">
+      <p>A few writing rules keep every screen consistent:</p>
+      <ul class="conclusion-list">
           <li><strong>Active voice, present tense:</strong> “Your driver is on the way.”</li>
           <li><strong>Buttons start with a verb,</strong> use sentence case, and have no punctuation: “Request a ride.”</li>
           <li><strong>Times are consistent:</strong> “12:30 a.m.” for clock times, “8 min” for waits, and estimates are always labeled as estimates.</li>
@@ -323,11 +354,46 @@
           <li><strong>Errors say what happened, then what to do,</strong> and never blame the rider.</li>
         </ul>
     </section>
+
     <section class="cs-section reveal">
-      <div class="cs-label"><span class="cs-num">06</span><h2>Result</h2></div>
-      <p class="cs-lead">The app hasn’t launched yet, but the research changed what we’re building first.</p>
-      <p>Instead of polishing the existing request form, we’re focusing on real-time wait-time visibility and clearer status updates, so riders know their request was received and when to expect pickup. We tested the first round of high-fidelity rider designs with 3 sponsored users, and we’re now designing an admin dashboard for Sure Walk staff, with a goal of launching by the end of the Fall 2026 semester.</p>
-      <p>This project showed me the value of multi-stakeholder research for a safety-critical service. Engaging both riders and employees uncovered shared and role-specific pain points that grounded our design decisions in real operational needs.</p>
+      <div class="cs-label"><span class="cs-num">06</span><h2>Testing</h2></div>
+      <p class="cs-question">Did we get rid of the silence?</p>
+      <p>Not everywhere. When we tested again with our 3 sponsored users, one participant cancelled a ride and couldn’t tell whether it had worked. No confirmation appeared. When a “Feedback received” message popped up, she thought it meant her ride was cancelled.</p>
+      <p>A second participant wished for the same thing: a clear sign that the cancellation went through.</p>
+      <p class="cs-lead">We had set out to end the silence, and we’d left some in our own app.</p>
+      <p>I knew that feeling. I’d once cancelled a ride that showed up anyway.</p>
+      <p>Group rides were the other big lesson. Adding and removing people confused participants more than anything else.</p>
+      <ul class="conclusion-list">
+        <li><strong>Adding someone:</strong> one participant couldn’t find how to invite another rider. Another was thrown off by two group ride buttons on the home screen.</li>
+        <li><strong>Filling in the form:</strong> switching between “Guest” and student was confusing, and one participant suggested making the EID field optional instead.</li>
+        <li><strong>Using the code:</strong> one participant typed the code several times because she wasn’t sure if capital letters mattered.</li>
+        <li><strong>Leaving:</strong> it wasn’t clear whether cancelling meant giving up your own spot or ending the ride for the whole group. One idea is to separate the two with “Leave ride” and “Cancel group ride.”</li>
+      </ul>
+      <p class="cs-question">What has to be fixed before launch, and what can wait?</p>
+      <p>We needed a fair way to decide. An issue is urgent if it blocks the task, leads to the wrong outcome, affects more than one participant, or sits in a core flow: requesting, joining, or cancelling a ride. It can wait if people still finished with the right result.</p>
+      <figure class="cs-fig">
+        <div class="persona-grid persona-grid-2">
+          <div class="persona-card">
+            <h4>Fix Before Launch</h4>
+            <p>Confirm when a ride is cancelled. Stop the keyboard from covering search results, which made one participant think there were none. Make it easy to find how to invite a rider. Simplify the group ride form. Make it clear how to type the group code.</p>
+          </div>
+          <div class="persona-card">
+            <h4>Can Wait</h4>
+            <p>Make guidelines and FAQs easier to find and tell apart, including during an active ride. Explain why a group code might not work. Rethink the profile icon. Use a button for cancelling, which one participant trusted more than a link.</p>
+          </div>
+        </div>
+        <figcaption><span class="cs-fignum">Fig. 7</span> How we sorted what we learned from usability testing.</figcaption>
+      </figure>
+      <p>Testing also turned up technical issues, like buildings inside the service boundary that didn’t show up as destinations.</p>
+    </section>
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">07</span><h2>Result</h2></div>
+      <p class="cs-lead">We could have made a better form. The research pointed somewhere else.</p>
+      <p>We’re building around real-time wait times and clear status updates, so riders know their request was received and when to expect pickup.</p>
+      <p>The app hasn’t launched yet. Next, we’re making the fixes that came out of testing. We’re also coming back to the staff side with an admin dashboard. We’re aiming to launch in early 2027.</p>
+      <p class="cs-lead">What I’m taking with me</p>
+      <p>We started out looking at a form and ended up designing the wait. Listening to both riders and employees got us there. It showed us the problems they share and the ones only they see, and it kept our decisions grounded in how the service really runs.</p>
       <div class="cs-chip cs-metrics">
         <span class="label">Success metrics we defined, not results yet</span>
         <div class="cs-tags"><span class="value">Time to pickup</span><span class="value">Cancellation rate, especially no-shows</span><span class="value">Request completion rate</span></div>
@@ -338,7 +404,7 @@
 
   <section class="next-project reveal">
     <div class="label">Next project</div>
-    <h2><a href="project-herdup.html">HerdUp App →</a></h2>
+    <h2><a href="project-seedly.html">Seedly →</a></h2>
   </section>
 
 </main>
@@ -350,6 +416,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

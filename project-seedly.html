@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seedly | Sheena Vaghela</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF8F1'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' fill='%234A6642' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 
@@ -13,10 +13,16 @@
   <div class="nav">
     <a class="nav-name" href="index.html" aria-label="Sheena Vaghela, home"><span class="nav-mark" aria-hidden="true">sv</span></a>
     <div class="nav-links">
-      <a href="index.html">Home</a>
+      <a href="index.html#work">Work</a>
       <a href="about.html">About</a>
-      <a href="resume-sheena-vaghela.pdf" target="_blank" rel="noopener">Resume</a>
-      <a class="btn" href="https://www.linkedin.com/in/sheena-vaghela" target="_blank" rel="noopener">LinkedIn</a>
+      <div class="nav-contact">
+        <button class="nav-contact-btn" type="button" aria-haspopup="true" aria-expanded="false">Contact</button>
+        <div class="nav-menu">
+          <a href="mailto:sheenavaghela@utexas.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>sheenavaghela@utexas.edu</a>
+          <a href="resume-sheena-vaghela.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Resume</a>
+          <a href="https://www.linkedin.com/in/sheena-vaghela" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M11.5 10.5V16"/></svg>LinkedIn</a>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -53,24 +59,31 @@
     <section class="cs-section reveal">
       <div class="cs-label"><span class="cs-num">01</span><h2>Context</h2></div>
       <p class="cs-lead">We had 24 hours and one prompt: <em>Designing Beyond Our Lifetime</em>.</p>
-      <p>Seedly bridges the gap between climate awareness and everyday action by helping users turn sustainable intentions into habits. Instead of relying on abstract data, it translates eco-friendly actions into a growing digital garden, making impact visible and personal. The gamified, emotional feedback is designed to keep people coming back and support long-term behavior change.</p>
+      <p>It was Design @UT’s annual design-a-thon. There were four of us, and more than 12 teams competing.</p>
       <div class="stat-row">
         <div class="stat-card"><span class="stat-num">24</span><p>hours to go from prompt to prototype</p></div>
         <div class="stat-card"><span class="stat-num">4</span><p>designers on the team</p></div>
         <div class="stat-card"><span class="stat-num">12+</span><p>competing teams</p></div>
       </div>
-      <p>I helped ideate the concept that became Seedly’s digital garden, and worked with 3 other designers to build the interactive prototype and Framer website. In 24 hours, we reviewed existing sustainability tools and habit-formation research, sketched concepts, mapped user journeys in Figma and Figma Make, designed high-fi screens, and built an interactive Framer site.</p>
+      <p class="cs-question">How do you get someone to care about a future they won’t see?</p>
+      <p>Our answer was Seedly. It turns eco-friendly actions into a growing digital garden, so your impact is something you can see and feel is yours. The playful, emotional feedback is designed to keep people coming back until good intentions become habits.</p>
+      <p>I worked mainly on the mobile interface and came up with feature ideas with the team. Together, the four of us shaped the concept and built the interactive prototype and Framer website.</p>
     </section>
+
     <section class="cs-section reveal">
       <div class="cs-label"><span class="cs-num">02</span><h2>Problem</h2></div>
-      <p class="cs-lead">Carbon numbers don’t make anyone feel their impact.</p>
-      <p>Existing sustainability tools rely heavily on abstract metrics like carbon emissions, which makes it difficult for users to understand their personal impact or stay motivated. As a result, users struggle to translate intent into consistent action, leading to low engagement and drop-off after initial use.</p>
-      <p>We examined existing sustainability tools, behavioral research on habit formation, and common carbon footprint frameworks to understand how people engage with eco-friendly actions. Many tools rely on abstract emissions data, making it hard for users to see the impact of their choices or stay motivated over time. So we focused on translating individual actions into visible, meaningful feedback.</p>
+      <p class="cs-lead">People care about the climate. The numbers don’t help them act.</p>
+      <p>We started by looking at existing sustainability tools, behavioral research on habit formation, and common carbon footprint frameworks.</p>
+      <p>Many of the tools had the same problem: they rely on abstract metrics like carbon emissions. It’s hard to see your own impact in a number like that, and harder to stay motivated. So good intentions don’t turn into consistent action, and people drop off after they first try a tool.</p>
+      <p class="cs-question">What if you could watch your impact grow?</p>
     </section>
+
     <section class="cs-section reveal">
       <div class="cs-label"><span class="cs-num">03</span><h2>Solution</h2></div>
-      <p class="cs-lead">Show impact as a garden that grows with every action.</p>
-      <p>Abstract data made progress hard to feel. Visible growth gives immediate, tangible feedback for each action. Using our research, we sketched multiple concepts for visualizing personal climate impact and explored metaphors before settling on a gamified digital garden, where each completed sustainable action nurtures visible growth. Sketching let us iterate quickly and align on how to make abstract environmental impact feel motivating over the long term.</p>
+      <p class="cs-lead">It almost wasn’t a garden.</p>
+      <p>We talked through a lot of ideas and sketched different ways to show personal climate impact. At one point, we were headed toward something like Pokémon, with characters.</p>
+      <p>But we wanted the idea to stay close to sustainability. So the characters became flowers and plants, in a digital garden where every sustainable action you complete helps something grow.</p>
+      <p>A garden gives you feedback right away, and it gives you a reason to come back. Sketching helped us move fast and agree on the idea.</p>
       <figure class="cs-fig">
         <div class="carousel" data-carousel>
           <div class="carousel-track">
@@ -81,8 +94,8 @@
         </div>
         <figcaption><span class="cs-fignum">Fig. 1</span> Concept sketches exploring ways to visualize personal climate impact.</figcaption>
       </figure>
-      <p class="cs-lead">Then we mapped how an action becomes growth.</p>
-      <p>We mapped user journeys from completing tasks to seeing their impact in the digital garden, using Figma and Figma Make to quickly explore different flow variations. That helped us test how actions, feedback, and visual growth connect, so users could easily track their contributions and understand the cumulative impact of their behavior over time.</p>
+      <p class="cs-question">But how does an action become a flower?</p>
+      <p>We mapped the journey from finishing a task to seeing it in your garden, using Figma and Figma Make to try different flows quickly. We wanted people to follow their own contributions easily and see how they add up over time.</p>
       <figure class="cs-fig">
         <div class="carousel carousel-wide" data-carousel>
           <div class="carousel-track">
@@ -91,7 +104,8 @@
         </div>
         <figcaption><span class="cs-fignum">Fig. 2</span> User journey: explore the map, complete eco-tasks, join the community.</figcaption>
       </figure>
-      <p>Building on our sketches and flows, we developed high-fidelity designs that emphasized clarity, engagement, and emotional feedback. The digital garden visually grows with each completed sustainable action, making users’ contributions tangible and reinforcing the long-term impact of everyday choices.</p>
+      <p class="cs-lead">Then we brought it to life.</p>
+      <p>We turned the sketches and flows into high-fidelity designs that are clear, engaging, and a little emotional. Each action you complete makes the garden visibly grow, so everyday choices feel like they count.</p>
       <figure class="cs-fig">
         <div class="scroll-demo-wrap">
           <div class="scroll-demo">
@@ -100,12 +114,14 @@
         </div>
         <figcaption><span class="cs-fignum">Fig. 3</span> The dashboard, scrolled.</figcaption>
       </figure>
-        <a class="proto-link" href="https://www.figma.com/proto/FsG2QaYucz1ESEIIw94hsw/OriginX--Seedly?node-id=65-196" target="_blank" rel="noopener">View interactive prototype</a>
-        <a class="proto-link" href="https://joyous-deck-734936.framer.app/" target="_blank" rel="noopener">View the Framer site</a>
+      <a class="proto-link" href="https://www.figma.com/proto/FsG2QaYucz1ESEIIw94hsw/OriginX--Seedly?node-id=65-196" target="_blank" rel="noopener">View interactive prototype</a>
+      <a class="proto-link" href="https://joyous-deck-734936.framer.app/" target="_blank" rel="noopener">View the Framer site</a>
     </section>
+
     <section class="cs-section reveal">
       <div class="cs-label"><span class="cs-num">04</span><h2>Tradeoffs</h2></div>
-      <p class="cs-lead">With 24 hours, we built the core loop and saved the rest for the vision.</p>
+      <p class="cs-lead">With the clock running, we protected the one thing that mattered.</p>
+      <p>The whole idea depends on a single moment: you do something good, and your garden grows. We built that first and saved the rest for the long-term vision.</p>
       <ul class="conclusion-list">
         <li><strong>Built first:</strong> the core loop of completing an eco-action and watching the garden grow, since that feedback is the whole concept.</li>
         <li><strong>Deferred:</strong> the data, behavioral, and civic layers (live climate data, community-wide forecasts, and city partnerships). We presented them as the long-term vision on our Framer site rather than building them into the prototype.</li>
@@ -113,11 +129,14 @@
         <li><strong>Why:</strong> with 24 hours, we focused the prototype on the core loop of completing an eco-task and watching the garden grow.</li>
       </ul>
     </section>
+
     <section class="cs-section reveal">
       <div class="cs-label"><span class="cs-num">05</span><h2>Result</h2></div>
-      <p class="cs-lead">Seedly won the Excellence in Innovation Award, out of 12+ competing teams.</p>
-      <p>Instead of a pitch deck, we presented an interactive Framer website, along with a clickable prototype, so judges could try the concept firsthand. The core idea is to reframe sustainable actions as visible, incremental progress in a digital garden, giving immediate, tangible feedback for each action. Because this was a 24-hour competition, we haven’t tested the concept with users yet.</p>
-      <p>Through research, sketching, and iterative design, Seedly transforms abstract sustainability goals into a tangible, engaging experience. By making eco-actions visible and motivating, it lays the groundwork for long-term behavior change, showing how individual actions can scale into collective impact and meaningful cultural shifts toward sustainability.</p>
+      <p class="cs-lead">We skipped the pitch deck and let the judges try it.</p>
+      <p>We presented an interactive Framer website and a clickable prototype, so judges could experience the idea firsthand.</p>
+      <p>Seedly won the Excellence in Innovation Award, out of 12+ competing teams.</p>
+      <p class="cs-lead">What we still don’t know</p>
+      <p>Because this was a 24-hour competition, we haven’t tested the concept with users yet. The idea is that when eco-friendly actions are visible and motivating, small habits can last, and individual actions can add up to collective impact and a real cultural shift toward sustainability. Testing is how we’d find out.</p>
       <div class="cs-chip cs-metrics">
         <span class="label">Success metrics we defined, not results yet</span>
         <div class="cs-tags"><span class="value">30-day retention</span><span class="value">Eco-actions logged per user each week</span><span class="value">Length of habit streaks</span></div>
@@ -128,7 +147,7 @@
 
   <section class="next-project reveal">
     <div class="label">Next project</div>
-    <h2><a href="project-aidetect.html">Longhorn Life Sciences (LLS) →</a></h2>
+    <h2><a href="project-platform-trust.html">Chinese Platforms in Everyday Life →</a></h2>
   </section>
 
 </main>
@@ -140,6 +159,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

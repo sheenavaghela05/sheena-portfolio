@@ -179,3 +179,34 @@ document.addEventListener('click', (e) => {
     step();
   });
 })();
+
+// Contact dropdown in the nav: opens on hover via CSS; on touch screens a tap toggles it.
+// Close it on an outside tap, on Escape, or after picking an option.
+(function () {
+  const menus = Array.from(document.querySelectorAll('.nav-contact'));
+  if (!menus.length) return;
+  const setOpen = (m, open) => {
+    m.classList.toggle('open', open);
+    m.querySelector('.nav-contact-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  menus.forEach((m) => {
+    m.querySelector('.nav-contact-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(m, !m.classList.contains('open'));
+    });
+  });
+  document.addEventListener('click', (e) => {
+    menus.forEach((m) => {
+      if (!m.contains(e.target) || e.target.closest('.nav-menu a')) setOpen(m, false);
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    menus.forEach((m) => {
+      if (m.classList.contains('open') || m.contains(document.activeElement)) {
+        setOpen(m, false);
+        m.querySelector('.nav-contact-btn').blur();
+      }
+    });
+  });
+})();
