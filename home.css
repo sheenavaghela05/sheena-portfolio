@@ -47,7 +47,7 @@
 .hm-hero h1 .ln{ display:block; }
 /* words are separated by real spaces in the markup, so no margin is needed */
 .hm-hero h1 .w{ display:inline-block; transform-origin:50% 90%; }
-.hm-hero h1 .w.name{ font-family:'Caveat Brush', cursive; font-weight:400; font-size:1.08em; letter-spacing:0; color:var(--moss-dark); }
+.hm-hero h1 .w.name{ font-family:'Caveat Brush', cursive; font-weight:400; font-size:1.28em; letter-spacing:0; color:var(--moss-dark); }
 .hm-hero h1 .w.key{ color:var(--ink); }
 .hm-intro{
   font-size:clamp(20px,2.5vw,32px); line-height:1.45; letter-spacing:-0.01em; max-width:860px; margin:36px 0 0;
