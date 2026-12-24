@@ -50,8 +50,8 @@
 .hm-hero h1 .w.name{ font-family:'Caveat Brush', cursive; font-weight:400; font-size:1.08em; letter-spacing:0; color:var(--moss-dark); }
 .hm-hero h1 .w.key{ color:var(--ink); }
 .hm-intro{
-  font-size:clamp(18px,1.9vw,24px); line-height:1.6; max-width:760px; margin:44px 0 0;
-  color:var(--ink-soft); text-wrap:pretty;
+  font-size:clamp(20px,2.5vw,32px); line-height:1.45; letter-spacing:-0.01em; max-width:860px; margin:36px 0 0;
+  color:var(--ink); text-wrap:pretty;
 }
 .hm-pillwrap{ display:flex; margin-top:32px; }
 .hm-status{
