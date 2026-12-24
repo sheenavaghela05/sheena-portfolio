@@ -334,4 +334,11 @@
   padding-left:calc(clamp(16px,1.8vw,24px) + 4px); padding-right:calc(clamp(16px,1.8vw,24px) + 4px);
 }
 /* photo source is 580px wide: keep it small enough to stay sharp on high-resolution screens */
-.home .hm-polaroid{ max-width:330px; justify-self:center; }
+.home .hm-polaroid{ max-width:330px; margin-top:14px; }
+/* photo and paragraphs stay side by side; they only stack on phones */
+.home #about.hm-about{ max-width:1040px; grid-template-columns:minmax(210px,330px) minmax(0,1fr); gap:clamp(32px,6vw,80px); }
+@media (max-width:600px){
+  .home #about.hm-about{ grid-template-columns:1fr; }
+  .home .hm-polaroid{ justify-self:center; }
+}
+.hm-about-body .hm-h2{ color:var(--moss-dark); }
