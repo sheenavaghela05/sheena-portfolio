@@ -342,3 +342,4 @@
   .home .hm-polaroid{ justify-self:center; }
 }
 .hm-about-body .hm-h2{ color:var(--moss-dark); }
+.home .hm-about-body p{ color:var(--ink); }
