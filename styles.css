@@ -841,3 +841,21 @@ footer a:hover{ color:var(--moss-dark); border-color:var(--moss-dark); }
 .codebook{ width:100%; min-width:560px; border-collapse:collapse; font-size:14px; line-height:1.45; text-align:left; }
 .codebook th, .codebook td{ padding:12px 14px 12px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-soft); font-weight:400; }
 .codebook thead th{ font-size:12px; } .codebook tbody th{ color:var(--ink); font-weight:600; width:26%; }
+
+/* ---------- Charts, tables and diagrams: framed like a picture, wider than the text ---------- */
+.cs-section .heat-wrap, .cs-section .bars, .cs-section .persona-grid, .cs-section .affinity-map, .cs-section .hmw-grid, .cs-section .journey-steps, .cs-section .voice-moments, .cs-section .term-table, .cs-section .stat-row, .cs-section .sw-map, .cs-section .sw-details, .cs-section .sw-evo{
+  box-sizing:border-box; margin:32px 0; padding:28px; background:#fff; border:1px solid var(--line); border-radius:14px;
+  box-shadow:0 18px 36px -22px rgba(33,40,32,.28);
+}
+.cs-fig > .heat-wrap, .cs-fig > .bars, .cs-fig > .persona-grid, .cs-fig > .affinity-map, .cs-fig > .hmw-grid, .cs-fig > .journey-steps, .cs-fig > .voice-moments, .cs-fig > .term-table, .cs-fig > .stat-row, .cs-fig > .sw-map, .cs-fig > .sw-details, .cs-fig > .sw-evo{ margin-top:0; margin-bottom:0; }
+.cs-section .journey-steps, .cs-section .voice-moments, .cs-section .term-table{ padding:12px; }
+.cs-section .journey-step, .cs-section .voice-moment{ background:#fff; }
+.cs-section .persona-card{ background:var(--paper-alt); }
+.cs-section .cs-fig figcaption{ margin-top:18px; }
+@media (min-width:960px){
+  .cs-section .heat-wrap, .cs-section .bars, .cs-section .persona-grid, .cs-section .affinity-map, .cs-section .hmw-grid, .cs-section .journey-steps, .cs-section .voice-moments, .cs-section .term-table, .cs-section .stat-row, .cs-section .sw-map, .cs-section .sw-details, .cs-section .sw-evo{ margin-left:-64px; margin-right:-64px; }
+}
+@media (max-width:640px){
+  .cs-section .heat-wrap, .cs-section .bars, .cs-section .persona-grid, .cs-section .affinity-map, .cs-section .hmw-grid, .cs-section .journey-steps, .cs-section .voice-moments, .cs-section .term-table, .cs-section .stat-row, .cs-section .sw-map, .cs-section .sw-details, .cs-section .sw-evo{ padding:18px; }
+}
+.cs-section .journey-steps + .journey-row-label{ margin-top:28px !important; }

@@ -5,7 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sure Walk App | Sheena Vaghela</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF8F1'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' fill='%234A6642' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
+<style>
+  .sw-hero{ display:flex; justify-content:center; gap:clamp(12px,4vw,48px); padding:clamp(24px,5vw,60px) clamp(14px,4vw,48px); background:#F0D8C1; border-radius:14px; }
+  .sw-hero img, .sw-evo img{ display:block; min-width:0; border:clamp(3px,.6vw,7px) solid #14181f; border-radius:clamp(14px,2.6vw,30px); background:#fff; box-shadow:0 22px 34px -16px rgba(20,24,31,.4); }
+  .sw-hero img{ width:min(29%,250px); height:auto; }
+  .sw-hero img:nth-child(2){ translate:0 clamp(8px,1.6vw,20px); }
+  .sw-sketch{ display:block; width:100%; height:auto; border-radius:14px; }
+  .sw-map-label{ display:block; margin:0 0 12px; font-size:12px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--moss-dark); }
+  .sw-map-row{ display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; gap:10px; align-items:stretch; margin-bottom:30px; }
+  .sw-node, .sw-call{ padding:16px 14px; border-radius:10px; background:var(--paper-alt); font-size:13px; line-height:1.45; color:var(--ink-soft); }
+  .sw-node strong, .sw-call strong{ display:block; margin-bottom:4px; font-size:14px; line-height:1.3; color:var(--ink); }
+  .sw-node.is-rider{ background:#F0D8C1; }
+  .sw-arrow{ align-self:center; font-size:20px; color:var(--moss-dark); }
+  .sw-calls{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .sw-call{ background:none; border:1.5px solid var(--moss); }
+  .sw-call.is-weak{ border:1.5px dashed #B4552E; }
+  .sw-details{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .sw-details img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:10px; }
+  .sw-details p, .sw-evo p{ margin:12px 0 0; font-size:13.5px; line-height:1.45; color:var(--ink-soft); }
+  .sw-details strong{ display:block; color:var(--ink); }
+  .sw-evo{ display:grid; grid-template-columns:minmax(0,260px) auto minmax(0,260px); justify-content:center; gap:clamp(12px,4vw,44px); }
+  .sw-evo img{ width:100%; height:auto; aspect-ratio:600/1300; object-fit:cover; }
+  .sw-evo > div:first-child img{ border:0; border-radius:12px; box-shadow:none; }
+  @media (max-width:640px){
+    .sw-map-row, .sw-calls, .sw-details{ grid-template-columns:1fr; }
+    .sw-map-row .sw-arrow{ justify-self:center; rotate:90deg; }
+  }
+</style>
 </head>
 <body>
 
@@ -45,10 +72,10 @@
 
   <section class="hero-visual">
     <div class="wrap">
-      <div class="carousel" data-carousel>
-        <div class="carousel-track">
-          <figure class="carousel-slide"><img src="images/rr74h6sYVsQfxOnngP1yg2XVI.png" alt="Sure Walk app home screen with the map, wait time, and Book a ride panel"></figure>
-        </div>
+      <div class="sw-hero">
+        <img src="images/surewalk-proto-home-01.jpg" alt="Sure Walk home screen with the map, a 15 minute wait, and the Book a ride panel">
+        <img src="images/surewalk-proto-home-05.jpg" alt="Ride details screen with the ride en route, 2 minutes away">
+        <img src="images/surewalk-proto-group-04.jpg?v=2" alt="Group ride screen with a group leader and one added rider">
       </div>
     </div>
   </section>
@@ -111,6 +138,27 @@
       <p>When a call was wrong or never came, riders had nowhere else to check.</p>
       <p class="cs-question">So what was happening on the other side of that form?</p>
       <p>We watched dispatchers during live shifts to find out. On a rainy night, they can get 200–300 requests, all coordinated through a Google Sheet and a group chat.</p>
+      <figure class="cs-fig">
+        <div class="sw-map">
+          <span class="sw-map-label">The request goes in</span>
+          <div class="sw-map-row">
+            <div class="sw-node is-rider"><strong>Rider</strong>Fills out the form</div>
+            <span class="sw-arrow" aria-hidden="true">→</span>
+            <div class="sw-node"><strong>Google Form</strong>Collects the request</div>
+            <span class="sw-arrow" aria-hidden="true">→</span>
+            <div class="sw-node"><strong>Google Sheet + group chat</strong>Where staff coordinate</div>
+            <span class="sw-arrow" aria-hidden="true">→</span>
+            <div class="sw-node"><strong>Staff</strong>Dispatchers, drivers, navigators</div>
+          </div>
+          <span class="sw-map-label">Only phone calls come back</span>
+          <div class="sw-calls">
+            <div class="sw-call"><strong>Call 1: Dispatcher</strong>Confirms the ride. The wait estimate can be wrong.</div>
+            <div class="sw-call is-weak"><strong>Call 2: Navigator</strong>About two minutes away. Often skipped.</div>
+            <div class="sw-call"><strong>Call 3: Navigator</strong>The vehicle has arrived.</div>
+          </div>
+        </div>
+        <figcaption><span class="cs-fignum">Fig. 2</span> How a ride moves through the current system.</figcaption>
+      </figure>
       <p class="cs-lead">One ride depends on a lot of people.</p>
       <p>Riders, drivers, navigators, and dispatchers each have different goals and pain points. We surveyed UT students and current or former staff, and interviewed riders, drivers, navigators, and staff. We also heard from students who had never used Sure Walk.</p>
       <p>Then we looked at what each group needed, so that fixing one group’s problem wouldn’t create a new one for another.</p>
@@ -133,7 +181,7 @@
             <p>Need to know Sure Walk exists, who it's for, and how to request a ride before they're in a moment where they need one.</p>
           </div>
         </div>
-        <figcaption><span class="cs-fignum">Fig. 2</span> What each role needs from the system.</figcaption>
+        <figcaption><span class="cs-fignum">Fig. 3</span> What each role needs from the system.</figcaption>
       </figure>
       <p class="cs-lead">We went looking for missing features. We found silence.</p>
       <p>When we mapped everything we’d heard, the same breakdowns kept coming up: people didn’t know about the service, couldn’t reach each other, and couldn’t see what was going on.</p>
@@ -161,7 +209,7 @@
             <div class="affinity-note">Riders can't tell if a request was received</div>
           </div>
         </div>
-        <figcaption><span class="cs-fignum">Fig. 3</span> Affinity map of research findings, grouped into four themes.</figcaption>
+        <figcaption><span class="cs-fignum">Fig. 4</span> Affinity map of research findings, grouped into four themes.</figcaption>
       </figure>
       <p>Underneath all of it was a trust gap, and it was widest around wait times. Two riders put it best:</p>
       <div class="quote-grid">
@@ -206,6 +254,10 @@
       <p class="cs-lead">We started with the rider.</p>
       <p>Not knowing when pickup would happen was the biggest trust gap in our research, so real-time wait times and ride status became the center of the design.</p>
       <p>As a team, we sketched key features, agreed on a direction, and built low-fidelity wireframes to work out the structure and main flows. Then we moved to high fidelity and tested with 3 sponsored users.</p>
+      <figure class="cs-fig">
+        <img class="sw-sketch" src="images/surewalk-sketch-booking-crop.webp" alt="Notebook sketches of five booking screens. Notes point out a map that zooms out to show the pickup and drop-off boundaries while the rider types" loading="lazy">
+        <figcaption><span class="cs-fignum">Fig. 5</span> Sketches of the booking screen. The map zooms out to show the service boundary as a rider types.</figcaption>
+      </figure>
       <p>That early round showed us something was missing: riders needed alerts about their ride. We designed them during testing and went through many iterations before landing on the current version.</p>
       <figure class="cs-fig">
         <div class="proto-demos">
@@ -229,7 +281,15 @@
             <figcaption>Adding riders to a group ride</figcaption>
           </figure>
         </div>
-        <figcaption><span class="cs-fignum">Fig. 4</span> Two flows from the high-fidelity prototype: booking a ride, and adding riders to a group ride. These screens came before the content guide, so they still say “Book.”</figcaption>
+        <figcaption><span class="cs-fignum">Fig. 6</span> Two flows from the high-fidelity prototype: booking a ride, and adding riders to a group ride. These screens came before the content guide, so they still say “Book.”</figcaption>
+      </figure>
+      <figure class="cs-fig">
+        <div class="sw-details">
+          <div><img src="images/surewalk-detail-wait.webp?v=2" alt="Close-up of the home screen map with a 15 minute wait label" loading="lazy"><p><strong>Before requesting</strong>The wait time is on the map, before a rider commits.</p></div>
+          <div><img src="images/surewalk-detail-rules.webp?v=2" alt="Close-up of the guidelines: board within 2 minutes of arrival, turn off Do Not Disturb, no food or drinks" loading="lazy"><p><strong>Before confirming</strong>The two-minute rule is spelled out, so it isn’t a surprise.</p></div>
+          <div><img src="images/surewalk-detail-status.webp" alt="Close-up of the ride tracker: Received, En Route, Arrived" loading="lazy"><p><strong>While waiting</strong>A tracker shows where the ride is: received, en route, or arrived.</p></div>
+        </div>
+        <figcaption><span class="cs-fignum">Fig. 7</span> Where the app fills in what riders couldn’t see before.</figcaption>
       </figure>
     </section>
 
@@ -247,45 +307,15 @@
       <p class="cs-question">How do you keep a group together?</p>
       <p>We put everyone on one booking. Figuring out how people should join that booking took a few tries.</p>
       <figure class="cs-fig">
-        <div class="carousel" data-carousel>
-          <div class="carousel-track">
-            <figure class="carousel-slide"><img src="images/surewalk-sketch-group-ride.webp" alt="Hand-drawn sketch of the group ride flow: a Book a Ride panel with a group ride button that opens a Group Rides screen with Add riders and a Join Group code field"></figure>
-          </div>
+        <div class="sw-evo">
+          <div><span class="journey-row-label">Sketch</span><img src="images/surewalk-sketch-group-crop.webp" alt="Hand-drawn sketch: a group ride button opens a Group Rides screen with Add riders and a Join Group code field" loading="lazy"><p>Riders could add others or join with a code.</p></div>
+          <span class="sw-arrow" aria-hidden="true">→</span>
+          <div><span class="journey-row-label">High fidelity</span><img src="images/surewalk-proto-group-04.jpg?v=2" alt="Your Group Ride screen: the leader has a crown, one rider is added, and a counter shows 1 of 4" loading="lazy"><p>A group leader, marked with a crown, added up to 4 riders by UT EID.</p></div>
         </div>
-        <figcaption><span class="cs-fignum">Fig. 5</span> An early sketch of the group ride flow.</figcaption>
+        <figcaption><span class="cs-fignum">Fig. 8</span> The group ride screen, from sketch to high fidelity.</figcaption>
       </figure>
-      <p>In the sketch, riders could add others or join with a code. In the high-fidelity prototype, a group leader added each rider by UT EID.</p>
-      <span class="journey-row-label">Sketch</span>
-      <div class="journey-steps journey-before">
-          <div class="journey-step">
-            <span class="step-num">1</span>
-            <p><strong>Group ride button</strong>A group ride button sat next to “Book a Ride.”</p>
-          </div>
-          <div class="journey-step">
-            <span class="step-num">2</span>
-            <p><strong>Add riders or join a group</strong>A Group Rides screen offered “Add riders” and a “Join Group” code field.</p>
-          </div>
-        </div>
-      <span class="journey-row-label" style="margin-top:20px;">High fidelity</span>
-      <div class="journey-steps">
-          <div class="journey-step">
-            <span class="step-num">1</span>
-            <p><strong>“Add Riders” on the booking panel</strong>An “Add Riders” button sits next to “Book a ride” and opens “Your Group Ride.”</p>
-          </div>
-          <div class="journey-step">
-            <span class="step-num">2</span>
-            <p><strong>Leader adds riders by UT EID</strong>The leader is marked with a crown, a counter shows riders out of 4, and each rider is added by UT EID and name, with a button to remove them.</p>
-          </div>
-        </div>
       <p class="cs-lead">But what if someone in the group doesn’t have a UT EID?</p>
       <p>You don’t have to be a student with a UT EID to get a Sure Walk. Asking for one could leave out people the service is there for. So we switched to a join code that anyone in the group can use.</p>
-      <span class="journey-row-label" style="margin-top:20px;">Current direction</span>
-      <div class="journey-steps">
-          <div class="journey-step">
-            <span class="step-num">1</span>
-            <p><strong>Join with a code</strong>Instead of the leader adding each rider by UT EID, riders join the group ride with a code.</p>
-          </div>
-        </div>
     </section>
 
     <section class="cs-section reveal">
@@ -332,7 +362,7 @@
             <p class="voice-msg">The service is currently unavailable as it is outside of hours. We open at 7 p.m. today.</p>
           </div>
         </div>
-        <figcaption><span class="cs-fignum">Fig. 6</span> The tone shifts with each moment of the ride.</figcaption>
+        <figcaption><span class="cs-fignum">Fig. 9</span> The tone shifts with each moment of the ride.</figcaption>
       </figure>
       <p class="cs-lead">Even single words needed a decision.</p>
       <p>I matched Parking &amp; Transportation Services’ wording where it helped, and chose plainer words where it didn’t, so everything reads easily on a phone screen.</p>
@@ -382,7 +412,7 @@
             <p>Make guidelines and FAQs easier to find and tell apart, including during an active ride. Explain why a group code might not work. Rethink the profile icon. Use a button for cancelling, which one participant trusted more than a link.</p>
           </div>
         </div>
-        <figcaption><span class="cs-fignum">Fig. 7</span> How we sorted what we learned from usability testing.</figcaption>
+        <figcaption><span class="cs-fignum">Fig. 10</span> How we sorted what we learned from usability testing.</figcaption>
       </figure>
       <p>Testing also turned up technical issues, like buildings inside the service boundary that didn’t show up as destinations.</p>
     </section>
