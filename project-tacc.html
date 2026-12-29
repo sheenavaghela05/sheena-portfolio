@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TACC Restaurant Game | Sheena Vaghela</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF8F1'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' fill='%234A6642' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=20">
+<style>
+.gm-four{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.gm-four figure, .gm-two figure{ margin:0; }
+.gm-four img, .gm-two img, .gm-one img{ display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--line); }
+.gm-four img, .gm-two img{ aspect-ratio:4/3; object-fit:cover; }
+.gm-four figcaption{ margin-top:10px; font-size:14px; color:var(--ink-soft); }
+.gm-four figcaption strong{ display:block; color:var(--ink); font-weight:600; }
+.gm-two{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.gm-role{ margin-top:36px; }
+.gm-role h3{ font-family:'Space Grotesk',sans-serif; font-size:20px; margin:0 0 8px; }
+@media (max-width:800px){ .gm-four{ grid-template-columns:1fr 1fr; } }
+@media (max-width:480px){ .gm-two{ grid-template-columns:1fr; } }
+/* final designs sit in a computer monitor */
+.gm-mon{ display:block; position:relative; padding:2.6% 2.6% 5.4%; margin-bottom:13%; background:#262B28; border-radius:12px; box-shadow:0 14px 30px rgba(33,40,32,.16); }
+.gm-mon::before{ content:""; position:absolute; left:50%; top:100%; width:17%; aspect-ratio:17/8; transform:translateX(-50%); background:linear-gradient(#B4BBB1,#CDD3C9); }
+.gm-mon::after{ content:""; position:absolute; left:50%; top:100%; width:40%; padding-top:7.8%; transform:translateX(-50%); border-bottom:6px solid #BCC3B8; border-radius:0 0 5px 5px; }
+.gm-mon img{ position:relative; border:0 !important; border-radius:4px !important; }
+.gm-one .gm-mon{ max-width:600px; margin-left:auto; margin-right:auto; margin-bottom:80px; }
+.gm-two{ align-items:start; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="nav-name" href="index.html" aria-label="Sheena Vaghela, home"><span class="nav-mark" aria-hidden="true">sv</span></a>
+    <div class="nav-links">
+      <a href="index.html#work">Work</a>
+      <a href="about.html">About</a>
+      <div class="nav-contact">
+        <button class="nav-contact-btn" type="button" aria-haspopup="true" aria-expanded="false">Contact</button>
+        <div class="nav-menu">
+          <a href="mailto:sheenavaghela@utexas.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>sheenavaghela@utexas.edu</a>
+          <a href="resume-sheena-vaghela.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Resume</a>
+          <a href="https://www.linkedin.com/in/sheena-vaghela" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M11.5 10.5V16"/></svg>LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="cs-hero">
+    <div class="wrap-narrow">
+      <a class="cs-back" href="index.html#work" aria-label="Back to all work">←</a>
+      <span class="case-tag">Texas Advanced Computing Center</span>
+      <h1>Teaching supercomputing by running a burger restaurant</h1>
+      <div class="cs-chips">
+        <div class="cs-chip"><span class="label">Role</span><span class="value">Product Design &amp; Research Intern</span></div>
+        <div class="cs-chip"><span class="label">Timeline</span><span class="value">June 2026 to December 2026</span></div>
+        <div class="cs-chip"><span class="label">Project</span><span class="value">NSF-funded interactive exhibit</span></div>
+        <div class="cs-chip"><span class="label">Status</span><span class="value">Handed off to development, planned release in February 2027</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero-visual">
+    <div class="wrap">
+      <div class="gm-four">
+        <figure><span class="gm-mon"><img src="images/tacc-cashier.webp" alt="Cashier screen: a customer order and a ticket with type and number dropdowns"></span><figcaption><strong>Cashier</strong>Variables</figcaption></figure>
+        <figure><span class="gm-mon"><img src="images/tacc-stocker-sort.webp" alt="Stocker screen: dragging tomatoes onto a conveyor belt in order"></span><figcaption><strong>Stocker</strong>Sorting</figcaption></figure>
+        <figure><span class="gm-mon"><img src="images/tacc-chef.webp" alt="Chef screen: three pieces of cheese with different amounts above a half-built burger"></span><figcaption><strong>Chef</strong>Stacks</figcaption></figure>
+        <figure><span class="gm-mon"><img src="images/tacc-dishwasher.webp" alt="Dishwasher screen: three hands washing three plates at once"></span><figcaption><strong>Dishwasher</strong>Parallel processing</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap-narrow">
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">01</span><h2>Background</h2></div>
+      <p class="cs-lead">Plenty of people tour a supercomputing center. Not all of them know what a supercomputer does.</p>
+      <p>The Texas Advanced Computing Center (TACC) gets school groups from across Texas, college students, parents, and professionals who already work in high performance computing (HPC).</p>
+      <p>TACC is opening a new data center, and with it an exhibit that teaches how this kind of computing works through a game.</p>
+      <p>I joined after the designs had already started. My job was to help finish the screens and write the plan for the user study.</p>
+    </section>
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">02</span><h2>Starting point</h2></div>
+      <p class="cs-lead">The concept was a burger restaurant.</p>
+      <p>Four people walk up to four touchscreens, and each one takes a job: cashier, stocker, chef, or dishwasher. Together, they run the kitchen.</p>
+      <figure class="cs-fig">
+        <div class="gm-two"><span class="gm-mon"><img src="images/tacc-characters.webp" alt="Choose your character screen with a fan of kitchen character cards"></span><span class="gm-mon"><img src="images/tacc-lobby.webp" alt="Waiting room with four characters ready and the game starting"></span></div>
+        <figcaption><span class="cs-fignum">Fig. 1</span> Before the shift starts, players pick a character and wait for their team.</figcaption>
+      </figure>
+      <p class="cs-question">Visitors could make a burger. Would they know what it had to do with a computer?</p>
+    </section>
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">03</span><h2>Making it familiar</h2></div>
+      <p class="cs-lead">Most people haven’t seen inside a supercomputer. Most people have ordered a burger.</p>
+      <p>So each job in the restaurant works like the concept it teaches.</p>
+      <figure class="cs-fig">
+        <div class="heat-wrap"><table class="codebook">
+          <thead><tr><th>Restaurant job</th><th>Computing concept</th><th>How they relate</th></tr></thead>
+          <tbody>
+            <tr><th>Cashier</th><td><strong>Variables</strong></td><td>Each item on the ticket has a name and a value, like onion and 13 oz. A variable works the same way: it’s a name that holds a value.</td></tr>
+            <tr><th>Stocker</th><td><strong>Sorting</strong></td><td>You line up ingredients from smallest to largest. Computers sort data like this all the time. Four tomatoes are easy. A billion takes a lot more power.</td></tr>
+            <tr><th>Chef</th><td><strong>Stacks</strong></td><td>A burger only works if each layer goes on in the right order. A stack stores data the same way, with each new piece on top of the last.</td></tr>
+            <tr><th>Dishwasher</th><td><strong>Parallel processing</strong></td><td>One person can only wash so many plates. Add more hands and the work gets split up, which is how a supercomputer gets through big jobs faster.</td></tr>
+          </tbody>
+        </table></div>
+        <figcaption><span class="cs-fignum">Fig. 2</span> What each job has in common with a computer.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">04</span><h2>A guide in the kitchen</h2></div>
+      <p class="cs-lead">Chef Jojo walks you through your first day on the job.</p>
+      <p>The screen dims everything except the part you need, and you try the real action as you go. If you’d rather jump in, you can skip it.</p>
+      <figure class="cs-fig gm-one">
+        <span class="gm-mon"><img src="images/tacc-cashier-tutorial.webp" alt="Cashier tutorial with the order ticket highlighted and the rest of the screen dimmed"></span>
+        <figcaption><span class="cs-fignum">Fig. 3</span> The cashier tutorial highlights only the order ticket.</figcaption>
+      </figure>
+      <p>For the dishwasher, the tutorial lets the problem show up first. More dirty plates appear than one person can clean, and then Chef Jojo points to a button called Parallelize. You feel why you need it before you learn what it’s called.</p>
+      <figure class="cs-fig">
+        <div class="gm-two"><span class="gm-mon"><img src="images/tacc-dish-tutorial.webp" alt="Dishwasher tutorial introducing the Parallelize button"></span><span class="gm-mon"><img src="images/tacc-dish-hands.webp" alt="Three hands washing three plates at the same time"></span></div>
+        <figcaption><span class="cs-fignum">Fig. 4</span> One hand can’t keep up, so you add more.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">05</span><h2>Finishing the screens</h2></div>
+      <p class="cs-lead">The dishwasher had plates, but no kitchen.</p>
+      <p>The early version had the plates, the hands, and the Parallelize button on a plain gray screen. You could tell what to do, but not where you were.</p>
+      <p>I designed the backgrounds for the dishwasher screens: a big window, a tiled wall, and a wooden counter to wash at.</p>
+      <figure class="cs-fig">
+        <div class="gm-two"><img src="images/tacc-dish-before.webp" alt="Early dishwasher screen with plates and a hand on a plain gray background"><span class="gm-mon"><img src="images/tacc-dish-after.webp" alt="Finished dishwasher screen with a window, tiled wall, and wooden counter behind the plates"></span></div>
+        <figcaption><span class="cs-fignum">Fig. 5</span> The same screen, before and after I designed the background.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">06</span><h2>Creating the experience</h2></div>
+      <p class="cs-lead">A mistake should tell you what to try next.</p>
+      <p>Each role shows you what went wrong in its own way.</p>
+      <figure class="cs-fig">
+        <div class="gm-two"><span class="gm-mon"><img src="images/tacc-cashier-error.webp" alt="The customer says: No, I said 13 oz. of Onion, and only the onion row stays bright"></span><span class="gm-mon"><img src="images/tacc-stocker.webp" alt="Two of four tomatoes are correct, with a Try Again button"></span></div>
+        <figcaption><span class="cs-fignum">Fig. 6</span> The customer repeats what you missed. The stocker’s tomatoes get a green check or a red X.</figcaption>
+      </figure>
+      <p class="cs-question">But if the game always tells you the answer, did you learn it?</p>
+      <p>That’s why players go through the game in two phases, with a short instructional video in between.</p>
+      <figure class="cs-fig">
+        <div class="persona-grid persona-grid-2">
+          <div class="persona-card"><h4>Before the video: the game helps</h4><p>Mistakes show up as soon as you submit. For the cashier, stocker, and chef, correct answers lock in, so you only fix what’s wrong.</p></div>
+          <div class="persona-card"><h4>After the video: you’re on your own</h4><p>Nothing locks in. You finish the whole task before you find out what you missed, then use what you remember to try again.</p></div>
+        </div>
+        <figcaption><span class="cs-fignum">Fig. 7</span> The help goes away once players know the concept.</figcaption>
+      </figure>
+      <p class="cs-lead">And nobody walks away with zero.</p>
+      <p>A kid on a field trip and an HPC professional might be playing side by side. A harsh score could make one of them give up, so coins only go up and tries are unlimited.</p>
+      <div class="stat-row">
+        <div class="stat-card"><span class="stat-num">30</span><p>coins for getting it right the first time, then 20, then 10</p></div>
+        <div class="stat-card"><span class="stat-num">5</span><p>coins even after the third try, because you kept going</p></div>
+        <div class="stat-card"><span class="stat-num">+5</span><p>at most for speed, so slower players keep everything they earned</p></div>
+      </div>
+      <p>Dishwashing has no answer to submit, so you score by how many plates you clean before the next batch shows up.</p>
+      <figure class="cs-fig gm-one">
+        <span class="gm-mon"><img src="images/tacc-score.webp" alt="Final score screen: 95 coins with a Good Job star"></span>
+        <figcaption><span class="cs-fignum">Fig. 8</span> The final score, printed like a receipt.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">07</span><h2>Planning the study</h2></div>
+      <p class="cs-lead">That brought us back to the first question: would people actually learn?</p>
+      <p>Someone can enjoy a game and leave without learning anything from it. The study plan asks four questions.</p>
+      <figure class="cs-fig">
+        <div class="persona-grid persona-grid-2">
+          <div class="persona-card"><h4>Can they read it?</h4><p>The words need to make sense to a 9-year-old without feeling too simple for a teenager or an adult.</p></div>
+          <div class="persona-card"><h4>Do they want to play?</h4><p>Visitors of any age should feel confident walking up and trying it.</p></div>
+          <div class="persona-card"><h4>Do they get it?</h4><p>They should understand the concepts better after playing than they did before.</p></div>
+          <div class="persona-card"><h4>Do they want more?</h4><p>We want people to leave curious about computer science, especially if it’s new to them.</p></div>
+        </div>
+        <figcaption><span class="cs-fignum">Fig. 9</span> What the study is designed to find out.</figcaption>
+      </figure>
+      <p class="cs-lead">One exhibit, two groups.</p>
+      <p>A 9-year-old and a college student can get stuck for very different reasons.</p>
+      <figure class="cs-fig">
+        <div class="heat-wrap"><table class="codebook">
+          <thead><tr><th>Group</th><th>Who</th><th>What to focus on</th></tr></thead>
+          <tbody>
+            <tr><th>Ages 9 to 11</th><td>Kids from visiting school groups and community programs</td><td>Can they read it and follow the ideas?</td></tr>
+            <tr><th>Ages 12 and up</th><td>Students, educators, UT staff and faculty, and other visitors</td><td>Is it engaging and clear, and is it a good experience overall?</td></tr>
+          </tbody>
+        </table></div>
+        <figcaption><span class="cs-fignum">Fig. 10</span> The two groups in the study.</figcaption>
+      </figure>
+      <p class="cs-question">How do you know someone learned it from the game?</p>
+      <p>You ask before and after, then look at the difference.</p>
+      <figure class="cs-fig">
+        <div class="journey-steps">
+          <div class="journey-step"><span class="step-num">1</span><p><strong>Consent</strong>Participants sign a form. Kids also need a parent or guardian to agree.</p></div>
+          <div class="journey-step"><span class="step-num">2</span><p><strong>Survey before</strong>How much do they already know about these concepts?</p></div>
+          <div class="journey-step"><span class="step-num">3</span><p><strong>Play</strong>Researchers note where people hesitate, how long each game takes, and what they say to each other.</p></div>
+          <div class="journey-step"><span class="step-num">4</span><p><strong>Survey after</strong>Was it clear, was it hard, and what do they understand now? Includes quick knowledge checks.</p></div>
+        </div>
+        <figcaption><span class="cs-fignum">Fig. 11</span> One planned session, start to finish.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">08</span><h2>Where it stands</h2></div>
+      <p class="cs-lead">I handed it off before we got to test it.</p>
+      <p>The designs went to development, and I stepped away from the internship to focus on other things.</p>
+      <p>The tutorials, the two phases, and the scoring are our best thinking about how to help people learn. The study is how we’d find out if they work.</p>
+    </section>
+
+  </div>
+
+  <section class="next-project reveal">
+    <div class="label">Next project</div>
+    <h2><a href="project-seedly.html">Seedly →</a></h2>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>© 2026 Sheena Vaghela</span>
+    <span><a href="https://www.linkedin.com/in/sheena-vaghela" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp; <a href="resume-sheena-vaghela.pdf" target="_blank" rel="noopener">Resume</a> &nbsp;·&nbsp; <a href="mailto:sheenavaghela@utexas.edu">sheenavaghela@utexas.edu</a></span>
+  </div>
+</footer>
+
+<script src="script.js?v=5"></script>
+</body>
+</html>

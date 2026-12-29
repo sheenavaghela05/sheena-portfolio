@@ -4,35 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Chinese Platforms in Everyday Life | Sheena Vaghela</title>
-<meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF8F1'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' fill='%234A6642' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css?v=20">
-<style>
-  .lock-gate{
-    max-width:420px; margin:0 auto; padding:120px 24px 100px; text-align:center;
-  }
-  .lock-gate .lock-icon{
-    width:52px; height:52px; margin:0 auto 24px; color:var(--moss-dark);
-  }
-  .lock-gate h1{ font-size:28px; margin-bottom:12px; }
-  .lock-gate p{ color:var(--ink-soft); margin-bottom:28px; }
-  .lock-gate form{ display:flex; flex-direction:column; gap:12px; }
-  .lock-gate input[type="password"]{
-    font-family:inherit; font-size:15px; padding:13px 16px; border-radius:8px;
-    border:1px solid var(--line); background:var(--card); color:var(--ink);
-  }
-  .lock-gate input[type="password"]:focus{ outline:2px solid var(--moss); outline-offset:1px; }
-  .lock-gate button{
-    font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:14px;
-    letter-spacing:0.02em; padding:13px 16px; border-radius:8px; border:none;
-    background:var(--moss-dark); color:#fff; cursor:pointer; transition:background .15s ease;
-  }
-  .lock-gate button:hover{ background:var(--ink); }
-  .lock-gate p.lock-nda{ font-size:14px; margin-top:-16px; }
-  .lock-gate .lock-nda a{ color:var(--moss-dark); border-bottom:1px solid var(--moss-dark); }
-  .lock-gate .error{ color:#B4552E; font-size:13.5px; margin-top:14px; min-height:18px; }
-  #protected-content{ display:none; }
-</style>
 </head>
 <body>
 
@@ -56,22 +29,101 @@
 
 <main>
 
-  <div class="lock-gate" id="lock-gate">
-    <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-      <rect x="4" y="11" width="16" height="10" rx="2"/>
-      <path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11"/>
-    </svg>
-    <h1>This case study is private for now</h1>
-    <p>It covers research accepted to iConference 2027 that hasn’t been presented yet. Enter the password to view it.</p>
-    <p class="lock-nda">Email me at <a href="mailto:sheenavaghela@utexas.edu">sheenavaghela@utexas.edu</a> for the password.</p>
-    <form id="lock-form">
-      <input type="password" id="lock-password" placeholder="Password" autocomplete="off" required>
-      <button type="submit">View case study</button>
-      <div class="error" id="lock-error"></div>
-    </form>
+  <section class="cs-hero">
+    <div class="wrap-narrow">
+      <a class="cs-back" href="index.html#work" aria-label="Back to all work">←</a>
+      <span class="case-tag">Chinese Platforms in Everyday Life</span>
+      <h1>Why people keep using apps they’re told not to trust</h1>
+      <div class="cs-chips">
+        <div class="cs-chip"><span class="label">Role</span><span class="value">Undergraduate Researcher, iRISE Program</span></div>
+        <div class="cs-chip"><span class="label">Timeline</span><span class="value">August 2025 to May 2026</span></div>
+        <div class="cs-chip"><span class="label">Team</span><span class="value">4 researchers and a research mentor</span></div>
+        <div class="cs-chip"><span class="label">Methods</span><span class="value">Literature review, survey, interviews</span></div>
+        <div class="cs-chip"><span class="label">Conference</span><span class="value">iConference 2027, full research paper</span></div>
+        <div class="cs-chip"><span class="label">Tools</span><span class="value">Qualtrics, RStudio, Zoom</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap-narrow">
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">01</span><h2>Context</h2></div>
+      <p class="cs-lead">Up to 170 million Americans use TikTok. The U.S. government has repeatedly called it a national security threat.</p>
+      <p>It isn’t the only one. People in the U.S. shop on Temu and Shein, message on WeChat, and scroll RedNote, all while the news debates whether these apps are safe.</p>
+      <p>We read 26 papers to see what was already known. Most of the research looked at governments, policy, and power. Much less of it asked the people who open these apps every day.</p>
+      <p class="cs-question">How do U.S. users actually use, perceive, and respond to the political tension around these apps?</p>
+
+    </section>
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">02</span><h2>Approach</h2></div>
+      <p class="cs-lead">A survey could show us what people do. We needed interviews to understand why.</p>
+      <p>I worked on every part of this with my team: the literature review, the survey, the interviews, and the analysis.</p>
+      <p>First, we built a survey in Qualtrics for U.S. adults who had used at least one Chinese platform. It covered seven platforms and asked about use, motivation, and trust. We tested it with a pilot, shared it through Reddit, student organizations, and our own networks, then cleaned the data in RStudio.</p>
+      <div class="stat-row">
+        <div class="stat-card"><span class="stat-num">26</span><p>papers reviewed</p></div>
+        <div class="stat-card"><span class="stat-num">145</span><p>valid survey responses</p></div>
+        <div class="stat-card"><span class="stat-num">21</span><p>interview participants, ages 18 to 34</p></div>
+      </div>
+      <p>Then we talked to people over Zoom about their habits, their worries, and what “Chinese app” even means to them. At least two of us coded every transcript so we could compare how we read it, and we grouped those codes into themes.</p>
+      <figure class="cs-fig"><div class="heat-wrap"><table class="codebook"><thead><tr><th>Code</th><th>Definition</th><th>Use when participant</th></tr></thead><tbody><tr><th scope="row">Convenience/affordability tradeoff</th><td>User accepts lower trust, quality, or ethics because of price or convenience</td><td>Uses Shein/Temu/AliExpress because cheap, fast, useful, despite concerns</td></tr><tr><th scope="row">UX as scam-signal</th><td>Users perceive the UX design (e.g. pop-ups, flash sales) as deceptive</td><td>Says the website looks sketchy or “untrustworthy”</td></tr><tr><th scope="row">Risk normalization</th><td>User treats data collection, surveillance, or platform risk as normal/inevitable</td><td>Says “everyone does it,” “it is what it is”</td></tr><tr><th scope="row">Data fatalism</th><td>Users feel that data collection is inevitable and universal</td><td>“My data is already out there”</td></tr></tbody></table></div><figcaption><span class="cs-fignum">Fig. 1</span> Four codes from our codebook. “Risk normalization” and “data fatalism” became important later.</figcaption></figure>
+
+    </section>
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">03</span><h2>What people use them for</h2></div>
+      <p class="cs-lead">People weren’t choosing a country. They were choosing a good deal, or something fun to watch.</p>
+      <p>Shopping apps were about price. TikTok was about entertainment. RedNote stood out: 61% of its users said they were curious about the culture.</p>
+      <figure class="cs-fig"><div class="heat-wrap"><table class="heat"><thead><tr><th></th><th scope="col">Fun</th><th scope="col">Social</th><th scope="col">Info</th><th scope="col">Chat</th><th scope="col">Design</th><th scope="col">Culture</th><th scope="col">Price</th><th scope="col">Unique items</th></tr></thead><tbody><tr><th scope="row">TikTok</th><td style="--v:82" class=hot>82%</td><td style="--v:68" class=hot>68%</td><td style="--v:68" class=hot>68%</td><td style="--v:55" class=hot>55%</td><td style="--v:40">40%</td><td style="--v:24">24%</td><td style="--v:14">14%</td><td style="--v:34">34%</td></tr><tr><th scope="row">RedNote</th><td style="--v:61" class=hot>61%</td><td style="--v:52" class=hot>52%</td><td style="--v:43">43%</td><td style="--v:26">26%</td><td style="--v:30">30%</td><td style="--v:61" class=hot>61%</td><td style="--v:4">4%</td><td style="--v:39">39%</td></tr><tr><th scope="row">WeChat</th><td style="--v:28">28%</td><td style="--v:58" class=hot>58%</td><td style="--v:28">28%</td><td style="--v:61" class=hot>61%</td><td style="--v:25">25%</td><td style="--v:31">31%</td><td style="--v:6">6%</td><td style="--v:14">14%</td></tr><tr><th scope="row">Temu</th><td style="--v:17">17%</td><td style="--v:35">35%</td><td style="--v:20">20%</td><td style="--v:12">12%</td><td style="--v:25">25%</td><td style="--v:18">18%</td><td style="--v:70" class=hot>70%</td><td style="--v:48">48%</td></tr><tr><th scope="row">AliExpress</th><td style="--v:21">21%</td><td style="--v:29">29%</td><td style="--v:21">21%</td><td style="--v:15">15%</td><td style="--v:33">33%</td><td style="--v:17">17%</td><td style="--v:67" class=hot>67%</td><td style="--v:48">48%</td></tr><tr><th scope="row">Shein</th><td style="--v:15">15%</td><td style="--v:28">28%</td><td style="--v:24">24%</td><td style="--v:15">15%</td><td style="--v:37">37%</td><td style="--v:15">15%</td><td style="--v:67" class=hot>67%</td><td style="--v:41">41%</td></tr><tr><th scope="row">Alibaba</th><td style="--v:21">21%</td><td style="--v:35">35%</td><td style="--v:24">24%</td><td style="--v:12">12%</td><td style="--v:41">41%</td><td style="--v:29">29%</td><td style="--v:68" class=hot>68%</td><td style="--v:59" class=hot>59%</td></tr></tbody></table></div><figcaption><span class="cs-fignum">Fig. 2</span> Share of each platform’s users who gave each reason for using it.</figcaption></figure>
+      <div class="quote-grid"><div class="quote-card"><p>“As long as a platform is serving me well, I don’t care.”</p><span class="quote-source">P18, age 25 to 34</span></div><div class="quote-card"><p>“I don’t think TikTok is as Chinese, simply because the content created and published on that app, what I see, at least, is mostly American.”</p><span class="quote-source">P1, age 22</span></div></div>
+      <p>Whether an app felt “Chinese” kept shifting. It depended on the content people saw, the news they read, and their own experience, not only on who owned it.</p>
+
+    </section>
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">04</span><h2>What they do with the worry</h2></div>
+      <p class="cs-lead">People were worried. They kept scrolling anyway.</p>
+      <p>This was the part the survey couldn’t explain by itself. In interviews, people told us they had real privacy concerns, and that those concerns rarely changed what they did.</p>
+      <div class="quote-grid"><div class="quote-card"><p>“It’s more like a little voice in the back of my head, and it’s easy to ignore.”</p><span class="quote-source">P4, age 20</span></div><div class="quote-card"><p>“I am genuinely worried about how my data is being stored… but at the same time, I don’t really do much to stop putting my data out there.”</p><span class="quote-source">P1, age 22</span></div></div>
+      <p>Trust grew out of habit, convenience, and friends using the same app. It rarely came from checking a privacy policy. In the survey, personal experience was the strongest trust factor across platforms.</p>
+      <figure class="cs-fig"><div class="heat-wrap"><svg class="slope" viewBox="0 0 710 325" role="img" aria-label="Line chart of practical, data, and geopolitical trust for seven platforms. RedNote drops the most, to 4.23 out of 10 on geopolitical trust. AliExpress stays highest at 6.44."><line class="g" x1="50" x2="590" y1="30" y2="30"/><text class="ax" x="36" y="35" text-anchor="end">7</text><line class="g" x1="50" x2="590" y1="115" y2="115"/><text class="ax" x="36" y="120" text-anchor="end">6</text><line class="g" x1="50" x2="590" y1="200" y2="200"/><text class="ax" x="36" y="205" text-anchor="end">5</text><line class="g" x1="50" x2="590" y1="285" y2="285"/><text class="ax" x="36" y="290" text-anchor="end">4</text><g class="s"><polyline points="90,94.6 330,83.5 570,99.7"/><circle cx="90" cy="94.6" r="5"/><circle cx="330" cy="83.5" r="5"/><circle cx="570" cy="99.7" r="5"/><text x="588" y="104.7">Alibaba 6.18</text></g><g class="s"><polyline points="90,90.3 330,88.7 570,118.4"/><circle cx="90" cy="90.3" r="5"/><circle cx="330" cy="88.7" r="5"/><circle cx="570" cy="118.4" r="5"/><text x="588" y="123.4">Temu 5.96</text></g><g class="s"><polyline points="90,90.3 330,91.2 570,138.8"/><circle cx="90" cy="90.3" r="5"/><circle cx="330" cy="91.2" r="5"/><circle cx="570" cy="138.8" r="5"/><text x="588" y="143.8">TikTok 5.72</text></g><g class="s"><polyline points="90,149.9 330,146.4 570,208.5"/><circle cx="90" cy="149.9" r="5"/><circle cx="330" cy="146.4" r="5"/><circle cx="570" cy="208.5" r="5"/><text x="588" y="206.5">WeChat 4.90</text></g><g class="s"><polyline points="90,177.9 330,168.5 570,211.0"/><circle cx="90" cy="177.9" r="5"/><circle cx="330" cy="168.5" r="5"/><circle cx="570" cy="211.0" r="5"/><text x="588" y="225.0">Shein 4.87</text></g><g class="s top"><polyline points="90,77.6 330,71.7 570,77.6"/><circle cx="90" cy="77.6" r="5"/><circle cx="330" cy="71.7" r="5"/><circle cx="570" cy="77.6" r="5"/><text x="588" y="82.6">AliExpress 6.44</text></g><g class="s hi"><polyline points="90,135.4 330,163.5 570,265.4"/><circle cx="90" cy="135.4" r="5"/><circle cx="330" cy="163.5" r="5"/><circle cx="570" cy="265.4" r="5"/><text x="588" y="270.4">RedNote 4.23</text></g><text class="ax" x="90" y="312" text-anchor="middle">Practical</text><text class="ax" x="330" y="312" text-anchor="middle">Data and algorithm</text><text class="ax" x="570" y="312" text-anchor="middle">Geopolitical</text></svg></div><figcaption><span class="cs-fignum">Fig. 3</span> Trust scores from 0 to 10. Shopping apps like AliExpress stayed fairly steady. RedNote fell the most on geopolitical trust. Many of the ranges overlap, so read this as a pattern, not a ranking.</figcaption></figure>
+
+    </section>
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">05</span><h2>Who they distrust</h2></div>
+      <p class="cs-lead">It wasn’t only about China. People were skeptical of institutions in general.</p>
+      <p>Many people saw data collection as something every company and government does. The warnings about Chinese apps didn’t always land, because people were skeptical of who was giving them.</p>
+      <div class="quote-grid"><div class="quote-card"><p>“The American government is as capable as the Chinese government to steal information if they wanted to.”</p><span class="quote-source">P6, age 21</span></div><div class="quote-card"><p>“If it really is a national security risk, they could do more not only with a Chinese company, but with their own company. There’s no accountability.”</p><span class="quote-source">P11, age 24</span></div></div>
+      <p>We also asked survey respondents what they would improve. Geopolitics came up the least.</p>
+      <figure class="cs-fig"><div class="bars"><div class="bar-row"><span>Product quality</span><i style="--w:100%"></i><b>19</b></div><div class="bar-row"><span>UX and interface</span><i style="--w:68%"></i><b>13</b></div><div class="bar-row"><span>Content moderation and trust</span><i style="--w:68%"></i><b>13</b></div><div class="bar-row"><span>Algorithm and content</span><i style="--w:68%"></i><b>13</b></div><div class="bar-row"><span>Customer service</span><i style="--w:63%"></i><b>12</b></div><div class="bar-row"><span>Privacy and data security</span><i style="--w:53%"></i><b>10</b></div><div class="bar-row"><span>Pricing and value</span><i style="--w:47%"></i><b>9</b></div><div class="bar-row"><span>Advertising and promotion</span><i style="--w:47%"></i><b>9</b></div><div class="bar-row"><span>Labor and environmental ethics</span><i style="--w:26%"></i><b>5</b></div><div class="bar-row is-key"><span>Geopolitical or national</span><i style="--w:21%"></i><b>4</b></div></div><figcaption><span class="cs-fignum">Fig. 4</span> Themes in open-ended suggestions, by number of mentions.</figcaption></figure>
+
+    </section>
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">06</span><h2>What it means</h2></div>
+      <p class="cs-lead">Trust is built in everyday use, so that’s where it has to be earned.</p>
+      <ul class="conclusion-list"><li><strong>For social apps:</strong> people’s concerns were about moderation, misinformation, and how the algorithm decides what they see.</li><li><strong>For shopping apps:</strong> trust came down to reliability, price, and usability, with concerns about seller verification, refunds, and shipping.</li><li><strong>For policymakers:</strong> conversations about platform rules should start with how people really use these apps.</li></ul>
+      <p class="cs-lead">Our paper was accepted to iConference 2027.</p>
+      <p>It was accepted as a full research paper, one of 78 chosen from 310 submissions (25%), and it will be published in <em>Information Research</em>. The title is “Chinese platforms in everyday life: pragmatic engagement, contested ‘Chineseness,’ and geopolitical ambivalence among US users.”</p>
+      <p>We’re turning the findings into an infographic for the general public, educators, and young users. It compares common assumptions about these apps with what people actually told us.</p>
+
+    </section>
+
+    <section class="cs-section reveal">
+      <div class="cs-label"><span class="cs-num">07</span><h2>Limits</h2></div>
+      <p class="cs-lead">What we can’t say yet</p>
+      <ul class="conclusion-list"><li><strong>Our sample was young and student-heavy.</strong> Next, we’d include older adults, non-students, and people from more regions and backgrounds.</li><li><strong>TikTok showed up far more than the other apps,</strong> so our comparisons between platforms are preliminary.</li><li><strong>This is one moment in time.</strong> We’d want to see how trust changes after a ban, a sale, or a big news story.</li></ul>
+
+    </section>
+
   </div>
 
-  <div id="protected-content"></div>
+  <section class="next-project reveal">
+    <div class="label">Back to</div>
+    <h2><a href="index.html#work">All work →</a></h2>
+  </section>
 
 </main>
 
@@ -82,58 +134,6 @@
   </div>
 </footer>
 
-<script>
-  const ENC = {
-    salt: "1GGBZxQB3LrJRJ29yX212g==",
-    iv: "Frh3IcGNDdtBMrrv",
-    iterations: 250000,
-    ciphertext: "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"
-  };
-
-  function b64ToBytes(b64) {
-    const bin = atob(b64);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return bytes;
-  }
-
-  async function deriveKey(password, salt) {
-    const enc = new TextEncoder();
-    const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
-    return crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt, iterations: ENC.iterations, hash: 'SHA-256' },
-      baseKey,
-      { name: 'AES-GCM', length: 256 },
-      false,
-      ['decrypt']
-    );
-  }
-
-  const form = document.getElementById('lock-form');
-  const passwordInput = document.getElementById('lock-password');
-  const errorEl = document.getElementById('lock-error');
-  const gate = document.getElementById('lock-gate');
-  const content = document.getElementById('protected-content');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    errorEl.textContent = '';
-    try {
-      const salt = b64ToBytes(ENC.salt);
-      const iv = b64ToBytes(ENC.iv);
-      const ciphertext = b64ToBytes(ENC.ciphertext);
-      const key = await deriveKey(passwordInput.value, salt);
-      const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext);
-      const html = new TextDecoder().decode(plainBuf);
-      content.innerHTML = html;
-      gate.style.display = 'none';
-      content.style.display = 'block';
-      if (window.initRevealAndCarousels) window.initRevealAndCarousels(content);
-    } catch (err) {
-      errorEl.textContent = 'Incorrect password. Try again.';
-    }
-  });
-</script>
 <script src="script.js?v=5"></script>
 </body>
 </html>

@@ -298,6 +298,12 @@
 .tile-surewalk{ --tile:#F0D8C1; }
 .tile-seedly{ --tile:#C9E4D6; }
 .tile-trust{ --tile:#D8CFEE; }
+.tile-tacc{ --tile:#F6D9A0; }
+.hm-monitor{ position:relative; width:62cqw; padding:1.5cqw 1.5cqw 3.2cqw; margin-bottom:7cqw; background:#262B28; border-radius:1.8cqw; box-shadow:0 2.4cqw 4.4cqw -1.4cqw rgba(80,50,10,.45); transition:translate .4s ease; }
+.hm-monitor img{ display:block; position:relative; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:.6cqw; }
+.hm-monitor::before{ content:""; position:absolute; left:50%; top:100%; width:11cqw; height:5cqw; transform:translateX(-50%); background:linear-gradient(#A9B0A6,#C6CCC2); }
+.hm-monitor::after{ content:""; position:absolute; left:50%; top:calc(100% + 4.8cqw); width:25cqw; height:1.1cqw; transform:translateX(-50%); background:#B4BBB0; border-radius:0 0 .7cqw .7cqw; }
+.hm-tile:hover .hm-monitor{ translate:0 -5px; }
 .hm-apps{ display:grid; gap:4.6cqw; }
 .hm-apps div{ display:flex; justify-content:center; gap:4.6cqw; }
 .hm-apps img{ display:block; width:16.5cqw; height:16.5cqw; border-radius:24%; box-shadow:0 1.8cqw 3.4cqw -1.2cqw rgba(45,30,80,.4); transition:translate .4s ease; }
