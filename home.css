@@ -336,6 +336,12 @@
   max-width:none;
   padding-left:calc(clamp(16px,1.8vw,24px) + 4px); padding-right:calc(clamp(16px,1.8vw,24px) + 4px);
 }
+/* homepage intro: compact, so the work shows on the first screen */
+.home:has(#work) .nav{ padding-top:18px; padding-bottom:18px; }
+.home:has(#work) .hm-hero{ padding-top:clamp(16px,2.4vw,32px); padding-bottom:20px; }
+.home:has(#work) .hm-hero h1{ font-size:clamp(44px,5.6vw,76px); }
+.home:has(#work) .hm-intro{ font-size:clamp(18px,1.75vw,23px); max-width:680px; margin-top:16px; }
+.home .hm-work{ padding-top:20px; }
 /* photo source is 580px wide: keep it small enough to stay sharp on high-resolution screens */
 .home .hm-polaroid{ max-width:330px; margin-top:14px; }
 /* photo and paragraphs stay side by side; they only stack on phones */
