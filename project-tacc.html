@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TACC Restaurant Game | Sheena Vaghela</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF8F1'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' fill='%234A6642' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF8F1'/%3E%3Cg transform='translate(5.400 5.200) scale(1.7)' fill='%234A6642'%3E%3Cpath d='M15.500 30C15 24 15.500 18.500 17.500 13' fill='none' stroke='%234A6642' stroke-width='2.600' stroke-linecap='round'/%3E%3Cpath d='M17 14.500C14.500 8.500 18 3.500 25.500 1.500 27.500 8.500 24.500 14 17 14.500Z'/%3E%3Cpath d='M15.200 21.500C9.500 22.500 4.800 18.800 4 11.800 11 11.500 15.500 15 15.200 21.500Z'/%3E%3Cpath d='M15.600 25.500C17 20.500 21.500 18.300 27.500 20 25.800 25.600 21 27.800 15.600 25.500Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=35">
 <style>
 .gm-four{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
 .gm-four figure, .gm-two figure{ margin:0; }
@@ -31,7 +31,7 @@
 
 <header class="site">
   <div class="nav">
-    <a class="nav-name" href="index.html" aria-label="Sheena Vaghela, home"><span class="nav-mark" aria-hidden="true">sv</span></a>
+    <a class="nav-name" href="index.html" aria-label="Sheena Vaghela, home"><svg class="nav-mark" viewBox="4 1.4 23.6 30" aria-hidden="true"><path d="M15.500 30C15 24 15.500 18.500 17.500 13" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><path d="M17 14.500C14.500 8.500 18 3.500 25.500 1.500 27.500 8.500 24.500 14 17 14.500Z"/><path d="M15.200 21.500C9.500 22.500 4.800 18.800 4 11.800 11 11.500 15.500 15 15.200 21.500Z"/><path d="M15.600 25.500C17 20.500 21.500 18.300 27.500 20 25.800 25.600 21 27.800 15.600 25.500Z"/></svg><span class="nav-label">Sheena Vaghela</span></a>
     <div class="nav-links">
       <a href="index.html#work">Work</a>
       <a href="about.html">About</a>
@@ -85,7 +85,7 @@
     </section>
 
     <section class="cs-section reveal">
-      <div class="cs-label"><span class="cs-num">02</span><h2>Starting point</h2></div>
+      <div class="cs-label" data-nav="Concept"><span class="cs-num">02</span><h2>Starting point</h2></div>
       <p class="cs-lead">The concept was a burger restaurant.</p>
       <p>Four people walk up to four touchscreens, and each one takes a job: cashier, stocker, chef, or dishwasher. Together, they run the kitchen.</p>
       <figure class="cs-fig">
@@ -96,7 +96,7 @@
     </section>
 
     <section class="cs-section reveal">
-      <div class="cs-label"><span class="cs-num">03</span><h2>Making it familiar</h2></div>
+      <div class="cs-label" data-nav="Metaphor"><span class="cs-num">03</span><h2>Making it familiar</h2></div>
       <p class="cs-lead">Most people haven’t seen inside a supercomputer. Most people have ordered a burger.</p>
       <p>So each job in the restaurant works like the concept it teaches.</p>
       <figure class="cs-fig">
@@ -114,7 +114,7 @@
     </section>
 
     <section class="cs-section reveal">
-      <div class="cs-label"><span class="cs-num">04</span><h2>A guide in the kitchen</h2></div>
+      <div class="cs-label" data-nav="Guide"><span class="cs-num">04</span><h2>A guide in the kitchen</h2></div>
       <p class="cs-lead">Chef Jojo walks you through your first day on the job.</p>
       <p>The screen dims everything except the part you need, and you try the real action as you go. If you’d rather jump in, you can skip it.</p>
       <figure class="cs-fig gm-one">
@@ -129,7 +129,7 @@
     </section>
 
     <section class="cs-section reveal">
-      <div class="cs-label"><span class="cs-num">05</span><h2>Finishing the screens</h2></div>
+      <div class="cs-label" data-nav="Kitchen"><span class="cs-num">05</span><h2>Finishing the screens</h2></div>
       <p class="cs-lead">The dishwasher had plates, but no kitchen.</p>
       <p>The early version had the plates, the hands, and the Parallelize button on a plain gray screen. You could tell what to do, but not where you were.</p>
       <p>I designed the backgrounds for the dishwasher screens: a big window, a tiled wall, and a wooden counter to wash at.</p>
@@ -140,7 +140,7 @@
     </section>
 
     <section class="cs-section reveal">
-      <div class="cs-label"><span class="cs-num">06</span><h2>Creating the experience</h2></div>
+      <div class="cs-label" data-nav="Feedback"><span class="cs-num">06</span><h2>Creating the experience</h2></div>
       <p class="cs-lead">A mistake should tell you what to try next.</p>
       <p>Each role shows you what went wrong in its own way.</p>
       <figure class="cs-fig">
@@ -171,7 +171,7 @@
     </section>
 
     <section class="cs-section reveal">
-      <div class="cs-label"><span class="cs-num">07</span><h2>Planning the study</h2></div>
+      <div class="cs-label" data-nav="Study"><span class="cs-num">07</span><h2>Planning the study</h2></div>
       <p class="cs-lead">That brought us back to the first question: would people actually learn?</p>
       <p>Someone can enjoy a game and leave without learning anything from it. The study plan asks four questions.</p>
       <figure class="cs-fig">
@@ -209,7 +209,20 @@
     </section>
 
     <section class="cs-section reveal">
-      <div class="cs-label"><span class="cs-num">08</span><h2>Where it stands</h2></div>
+      <div class="cs-label"><span class="cs-num">08</span><h2>Screens</h2></div>
+      <p class="cs-lead">One shift, start to finish.</p>
+      <div class="shots is-wide" style="--n:3">
+        <div class="shot"><p>Choose a character</p><div class="shot-screen"><img src="images/tacc-characters.webp" alt="Choose your character screen with a fan of kitchen character cards" loading="lazy"></div></div>
+        <div class="shot"><p>Cashier</p><div class="shot-screen"><img src="images/tacc-cashier.webp" alt="Cashier screen: a customer order and a ticket with type and number dropdowns" loading="lazy"></div></div>
+        <div class="shot"><p>Stocker</p><div class="shot-screen"><img src="images/tacc-stocker-sort.webp?v=2" alt="Stocker screen: dragging tomatoes onto a conveyor belt in order" loading="lazy"></div></div>
+        <div class="shot"><p>Chef</p><div class="shot-screen"><img src="images/tacc-chef.webp" alt="Chef screen: three pieces of cheese with different amounts above a half-built burger" loading="lazy"></div></div>
+        <div class="shot"><p>Dishwasher</p><div class="shot-screen"><img src="images/tacc-dishwasher.webp?v=2" alt="Dishwasher screen: three hands washing three plates at once" loading="lazy"></div></div>
+        <div class="shot"><p>Final score</p><div class="shot-screen"><img src="images/tacc-score.webp" alt="Final score screen: 95 coins with a Good Job star" loading="lazy"></div></div>
+      </div>
+    </section>
+
+    <section class="cs-section reveal">
+      <div class="cs-label" data-nav="Status"><span class="cs-num">09</span><h2>Where it stands</h2></div>
       <p class="cs-lead">I handed it off before we got to test it.</p>
       <p>The designs went to development, and I stepped away from the internship to focus on other things.</p>
       <p>The tutorials, the two phases, and the scoring are our best thinking about how to help people learn. The study is how we’d find out if they work.</p>
@@ -232,6 +245,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=5"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>

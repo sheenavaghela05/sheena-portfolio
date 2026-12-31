@@ -288,7 +288,7 @@
 .hm-inline-link:hover{ color:var(--ink); border-color:var(--ink); }
 .hm-foot a[href^="mailto"]{ text-transform:none; letter-spacing:.02em; }
 
-/* ---------- Project tiles: two columns of equal boxes ---------- */
+/* ---------- Project tiles: two columns of uneven boxes (see the end of this section) ---------- */
 .home .hm-work{ max-width:none; padding:24px clamp(16px,1.8vw,24px) 88px; background:var(--paper); }
 .hm-worklabel{ margin:0 0 16px 4px; font-family:'Archivo', sans-serif; font-size:14px; font-weight:400; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft); }
 .hm-tiles{ display:grid; grid-template-columns:1fr 1fr; gap:40px 20px; }
@@ -310,24 +310,58 @@
 .hm-net circle{ fill:#1f3f66; stroke:none; }
 .hm-medallion{ position:relative; width:min(62%, 330px); height:auto; transition:transform .5s ease; }
 .hm-tile:hover .hm-medallion{ transform:scale(1.04); }
-/* three final screens; sized from the tile so nothing is cut off */
-.hm-trio{ display:flex; align-items:center; justify-content:center; gap:2.8cqw; transition:transform .5s ease; }
-.hm-trio img{ display:block; height:64cqh; width:auto; }
-.hm-tile:hover .hm-trio img{ translate:0 -6px; }
-.hm-trio img{ transition:translate .4s ease; }
-.trio-diagonal img{ transform:translateY(var(--dy,0)) rotate(12deg); filter:drop-shadow(0 16px 16px rgba(20,24,31,.25)); }
-.trio-diagonal img:first-child{ --dy:9cqh; }
-.trio-diagonal img:last-child{ --dy:-9cqh; }
-.trio-turn{ gap:4.4cqw; }
-.trio-turn img{ height:62cqh; border:.8cqw solid #14181f; border-radius:3.6cqw; background:#fff; transform:translateY(var(--dy,0)) rotate(-12deg); box-shadow:0 2.6cqw 3.6cqw -1.2cqw rgba(20,24,31,.4); }
-.trio-turn img:first-child{ --dy:-9cqh; }
-.trio-turn img:last-child{ --dy:9cqh; }
-.hm-tile-label{ display:block; margin:16px 4px 0; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); }
-.home .hm-tile h3{ margin:4px 4px 0; font-weight:400; font-size:17px; line-height:1.35; letter-spacing:0; text-wrap:pretty; }
+/* Sure Walk: a wall of app screens, set at an angle and running past the edges; the two middle screens stay whole */
+.tile-surewalk .hm-tile-art{ position:relative; }
+.hm-wall{ width:max-content; position:absolute; left:50%; top:50%; display:flex; gap:3.4cqw; transform:translate(-50%,-50%) rotate(-10deg); }
+.hm-wall div{ flex:none; display:grid; gap:3.4cqw; align-content:center; transform:translateY(var(--y,0)); transition:transform .8s cubic-bezier(.2,.7,.2,1); }
+.hm-wall div:nth-child(1){ --y:-14cqw; }
+.hm-wall div:nth-child(2){ --y:-5cqw; }
+.hm-wall div:nth-child(3){ --y:5cqw; }
+.hm-wall div:nth-child(4){ --y:14cqw; }
+.hm-wall img{ display:block; width:36.5cqw; aspect-ratio:600 / 1300; object-fit:cover; border-radius:14% / 6.5%; background:#fff; box-shadow:0 1.8cqw 3.6cqw -1cqw rgba(20,24,31,.34); }
+/* Seedly: one phone rising from the bottom edge, with pieces of the app beside it */
+.hm-seedly{ position:relative; width:100%; height:100%; background:linear-gradient(115deg,#BDE5DC,#DDF0D3); }
+.hm-device{ position:absolute; right:5cqw; top:4.5cqw; width:42cqw; height:auto; box-sizing:border-box; border:1.3cqw solid #14181f; border-radius:6.6cqw; background:#14181f; box-shadow:0 2cqw 4cqw -1cqw rgba(20,60,45,.45); overflow:hidden; }
+/* on hover the page scrolls under its fixed header, down to the end of the garden page */
+.hm-device img{ display:block; width:100%; height:auto; }
+.hm-scroll{ transition:transform .9s cubic-bezier(.3,.1,.2,1); }
+.hm-fixed{ position:absolute; left:0; right:0; top:0; height:11.76cqw; overflow:hidden; }
+.hm-notes{ position:absolute; left:5.5cqw; top:0; bottom:0; width:42cqw; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:2.8cqw; }
+.hm-notes img{ display:block; height:auto; border-radius:1.8cqw; box-shadow:0 1.2cqw 2.6cqw -.8cqw rgba(20,60,45,.4); transition:translate .5s cubic-bezier(.2,.7,.2,1); }
+.hm-notes img:nth-child(1){ width:42cqw; }
+.hm-notes img:nth-child(2){ width:30cqw; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .hm-tile:hover .hm-wall div:nth-child(odd){ transform:translateY(calc(var(--y) - 2.4cqw)); }
+  .hm-tile:hover .hm-wall div:nth-child(even){ transform:translateY(calc(var(--y) + 2.4cqw)); }
+  .hm-tile:is(:hover,:focus-visible) .hm-scroll{ transform:translateY(min(0px, calc(100cqh - 160cqw))); transition:transform 5.5s cubic-bezier(.4,.05,.4,1) .1s; }
+  .hm-tile:hover .hm-notes img:nth-child(odd){ translate:1cqw 0; }
+  .hm-tile:hover .hm-notes img:nth-child(even){ translate:-1cqw 0; }
+}
+.home .hm-tile h3{ margin:16px 4px 0; font-weight:500; font-size:17px; line-height:1.35; letter-spacing:0; text-wrap:pretty; }
+.home .hm-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin:8px 4px 0; font-size:14px; line-height:1.4; color:var(--ink-soft); }
+.hm-meta b{ margin-right:2px; font-weight:400; }
+.hm-meta span{ padding:1px 8px; border-radius:3px; background:#DFE7D8; color:var(--ink); font-size:13px; white-space:nowrap; }
 .hm-tile:hover h3{ color:var(--moss-dark); }
 .hm-tile:focus-visible{ outline:2px solid var(--moss-dark); outline-offset:6px; border-radius:8px; }
 @media (max-width:760px){
   .hm-tiles{ grid-template-columns:1fr; gap:40px; }
+}
+/* two columns of uneven tiles. Sure Walk stretches to fill, so both columns end on the same line.
+   On phones the columns dissolve into one list in the usual project order. */
+@media (max-width:760px){
+  .hm-col{ display:contents; }
+  .tile-surewalk .hm-tile-art{ aspect-ratio:1 / 1; }
+  .tile-lls{ order:2; } .tile-tacc{ order:3; } .tile-trust{ order:4; } .tile-seedly{ order:5; }
+}
+@media (min-width:761px){
+  .hm-col{ display:flex; flex-direction:column; gap:40px; min-width:0; }
+  .hm-col .hm-tile-art{ aspect-ratio:2.1 / 1; }
+  .hm-col .tile-tacc .hm-tile-art{ aspect-ratio:3 / 2; }
+  .hm-col .tile-surewalk{ flex:1; display:flex; flex-direction:column; }
+  .hm-col .tile-surewalk .hm-tile-art{ flex:1 1 0; min-height:0; aspect-ratio:auto; }
+  .hm-medallion{ width:min(62%, 330px, 82cqh); }
+  .hm-apps, .hm-apps div{ gap:4cqw; }
+  .hm-apps img{ width:15cqw; height:15cqw; }
 }
 /* homepage: nav, intro and footer share the tiles' left and right edges */
 .home:has(#work) .nav,
@@ -361,5 +395,4 @@
 .ab-row ul{ list-style:none; margin:0; padding:1px 0 0; display:grid; gap:15px; }
 .ab-row li{ display:flex; justify-content:space-between; align-items:baseline; gap:24px; font-size:16px; line-height:1.5; color:var(--ink-soft); }
 .ab-row strong{ font-weight:600; color:var(--ink); }
-.ab-row time{ flex:none; }
 @media (max-width:700px){ .ab-row{ grid-template-columns:1fr; gap:16px; } }

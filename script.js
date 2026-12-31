@@ -1,5 +1,167 @@
+// Case study section bar: a pill slides to the section you are in, a thin line shows how far along you are
+function caseBar(root) {
+  const labels = Array.from(root.querySelectorAll('.cs-section .cs-label'));
+  if (!labels.length || document.querySelector('.cs-bar')) return;
+  const header = document.querySelector('header.site');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const bar = document.createElement('nav');
+  bar.className = 'cs-bar';
+  bar.setAttribute('aria-label', 'Case study sections');
+  const track = document.createElement('div');
+  track.className = 'cs-bar-track';
+  const pill = document.createElement('div');
+  pill.className = 'cs-pill';
+  const line = document.createElement('div');
+  line.className = 'cs-progress';
+  track.append(pill);
+
+  const items = labels.map((label) => {
+    const section = label.closest('.cs-section');
+    const number = label.querySelector('.cs-num').textContent;
+    const link = document.createElement('a');
+    const num = document.createElement('span');
+    section.id = section.id || 'section-' + number;
+    num.textContent = number;
+    link.href = '#' + section.id;
+    link.append(num, label.dataset.nav || label.querySelector('h2').textContent);
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      section.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
+    });
+    track.append(link);
+    return { section, link };
+  });
+  bar.append(track, line);
+  items[0].section.parentElement.before(bar);
+
+  let current = -1;
+  let queued = false;
+  function place() {
+    const { link } = items[current];
+    pill.style.width = link.offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+    track.scrollTo({ left: link.offsetLeft - (track.clientWidth - link.offsetWidth) / 2, behavior: still.matches ? 'auto' : 'smooth' });
+  }
+  function update() {
+    queued = false;
+    const mark = window.innerHeight * 0.4;
+    let now = 0;
+    items.forEach(({ section }, i) => { if (section.getBoundingClientRect().top <= mark) now = i; });
+    const start = items[0].section.getBoundingClientRect().top;
+    const end = items[items.length - 1].section.getBoundingClientRect().bottom;
+    const done = Math.max(0, Math.min(1, (mark - start) / (end - start)));
+    line.style.transform = 'scaleX(' + done.toFixed(4) + ')';
+    if (now === current) return;
+    current = now;
+    items.forEach(({ link }, i) => {
+      link.classList.toggle('on', i === now);
+      if (i === now) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+    });
+    place();
+  }
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  }
+  function measure() {
+    document.documentElement.style.setProperty('--head', header.offsetHeight + 'px');
+    update();
+    place();
+  }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+  measure();
+}
+
+// Case study motion: blocks rise in as you reach them, grids follow one by one,
+// and the opening line and big questions light up word by word with the scroll
+const caseMotion = (function () {
+  const blocks = [];
+  const lines = [];
+  let queued = false;
+
+  function splitWords(el) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((node) => {
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (!part.trim()) { frag.append(part); return; }
+        const word = document.createElement('span');
+        word.className = 'cs-word';
+        word.textContent = part;
+        frag.append(word);
+      });
+      node.replaceWith(frag);
+    });
+    return Array.from(el.querySelectorAll('.cs-word'));
+  }
+
+  function update() {
+    queued = false;
+    const vh = window.innerHeight;
+    const atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - 4;
+    for (let i = blocks.length - 1; i >= 0; i--) {
+      if (atEnd || blocks[i].getBoundingClientRect().top < vh * 0.88) {
+        blocks[i].classList.add('in');
+        blocks.splice(i, 1);
+      }
+    }
+    lines.forEach(({ el, words }) => {
+      const top = el.getBoundingClientRect().top;
+      // starts lighting near the bottom of the screen, fully lit just past the middle
+      const p = atEnd ? 1 : Math.max(0, Math.min(1, (vh * 0.86 - top) / (vh * 0.4)));
+      words.forEach((w, i) => {
+        const lit = Math.max(0, Math.min(1, p * (words.length + 3) - i));
+        w.style.opacity = (0.16 + 0.84 * lit).toFixed(2);
+      });
+    });
+  }
+
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  }
+
+  return function (root) {
+    const sections = root.querySelectorAll('.cs-section:not(.cs-live)');
+    if (!sections.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const kids = '.stat-card, .persona-card, .quote-card, .affinity-note, .journey-step, .hmw-card, .voice-msg, .term-row, .bar-row, .pt-themes > div, .shot, .conclusion-list > li, tbody > tr';
+    sections.forEach((section, n) => {
+      section.classList.add('cs-live');
+      Array.from(section.children).forEach((block) => {
+        if (block.matches('.cs-question') || (n === 0 && block.matches('.cs-label + .cs-lead'))) {
+          lines.push({ el: block, words: splitWords(block) });
+          return;
+        }
+        block.classList.add('cs-block');
+        blocks.push(block);
+        block.querySelectorAll(kids).forEach((kid, i) => {
+          kid.classList.add('cs-kid');
+          kid.style.setProperty('--i', Math.min(i, 9));
+        });
+      });
+    });
+
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    update();
+  };
+})();
+
 function initRevealAndCarousels(root) {
   root = root || document;
+  caseBar(root);
+  caseMotion(root);
 
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver((entries) => {
