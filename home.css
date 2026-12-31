@@ -352,3 +352,14 @@
 }
 .hm-about-body .hm-h2{ color:var(--moss-dark); }
 .home .hm-about-body p{ color:var(--ink); }
+
+/* ---------- About: experience and community ---------- */
+.home #about.hm-about{ padding-bottom:72px; }
+.ab-lists{ box-sizing:border-box; max-width:1040px; margin:0 auto; padding:0 clamp(20px,4vw,48px) 96px; display:grid; gap:56px; }
+.ab-row{ display:grid; grid-template-columns:200px minmax(0,1fr); gap:24px; }
+.ab-row h2{ margin:0; font-family:'Space Grotesk',sans-serif; font-size:20px; font-weight:600; line-height:1.3; color:var(--moss-dark); }
+.ab-row ul{ list-style:none; margin:0; padding:1px 0 0; display:grid; gap:15px; }
+.ab-row li{ display:flex; justify-content:space-between; align-items:baseline; gap:24px; font-size:16px; line-height:1.5; color:var(--ink-soft); }
+.ab-row strong{ font-weight:600; color:var(--ink); }
+.ab-row time{ flex:none; }
+@media (max-width:700px){ .ab-row{ grid-template-columns:1fr; gap:16px; } }

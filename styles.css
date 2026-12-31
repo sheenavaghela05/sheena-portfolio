@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@400;500;600;700&family=Caveat+Brush&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:wght@400;500;600;700&family=Caveat+Brush&family=Geist:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap');
 
 :root{
   --paper: #FAF8F1;
@@ -557,7 +557,7 @@ footer a:hover{ color:var(--moss-dark); border-color:var(--moss-dark); }
 .proto-demo{ margin:0; display:flex; flex-direction:column; align-items:center; gap:14px; }
 .proto-phone{
   width:300px; max-width:100%; aspect-ratio:600 / 1300; position:relative; overflow:hidden;
-  border-radius:34px; border:10px solid #14181f; background:#fff; box-sizing:content-box;
+  border-radius:50px; border:14px solid #14181f; background:#fff; box-sizing:content-box;
   box-shadow:0 30px 54px -20px rgba(20,24,31,0.45), 0 6px 18px rgba(20,24,31,0.15);
 }
 .proto-phone img{
@@ -585,13 +585,13 @@ footer a:hover{ color:var(--moss-dark); border-color:var(--moss-dark); }
   100%{ transform:scale(1.5); opacity:0; }
 }
 .proto-demo figcaption{ font-size:12.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.06em; }
-@media (max-width:420px){ .proto-phone{ width:260px; } }
+@media (max-width:420px){ .proto-phone, .scroll-demo{ width:260px !important; } }
 
 /* ---------- SCROLLING SCREEN DEMO ---------- */
 .scroll-demo-wrap{ display:flex; flex-direction:column; align-items:center; gap:14px; padding:12px 0 8px; }
 .scroll-demo{
-  width:320px; height:520px; max-width:100%; overflow:hidden; position:relative;
-  border-radius:34px; border:10px solid #14181f; background:#fff;
+  width:300px; aspect-ratio:402 / 874; box-sizing:content-box; overflow:hidden; position:relative; flex:none;
+  border-radius:50px; border:14px solid #14181f; background:#fff;
   box-shadow:0 30px 54px -20px rgba(20,24,31,0.45), 0 6px 18px rgba(20,24,31,0.15);
 }
 .scroll-demo::after{
@@ -842,20 +842,152 @@ footer a:hover{ color:var(--moss-dark); border-color:var(--moss-dark); }
 .codebook th, .codebook td{ padding:12px 14px 12px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-soft); font-weight:400; }
 .codebook thead th{ font-size:12px; } .codebook tbody th{ color:var(--ink); font-weight:600; width:26%; }
 
-/* ---------- Charts, tables and diagrams: framed like a picture, wider than the text ---------- */
-.cs-section .heat-wrap, .cs-section .bars, .cs-section .persona-grid, .cs-section .affinity-map, .cs-section .hmw-grid, .cs-section .journey-steps, .cs-section .voice-moments, .cs-section .term-table, .cs-section .stat-row, .cs-section .sw-map, .cs-section .sw-details, .cs-section .sw-evo{
-  box-sizing:border-box; margin:32px 0; padding:28px; background:#fff; border:1px solid var(--line); border-radius:14px;
-  box-shadow:0 18px 36px -22px rgba(33,40,32,.28);
+/* ---------- Charts, tables and diagrams: framed like a picture, in the project's own color ----------
+   --fig: panel color, --fig-ink: accent, --fig-line: thin lines. The variables below re-color everything inside. */
+.fig-surewalk{ --fig:#F0D8C1; --fig-ink:#B25E22; --fig-line:#E5E8EE; }
+.fig-tacc{ --fig:#B9DDE9; --fig-ink:#6B4220; --fig-line:#EAD9BC; }
+.fig-trust{ --fig:#E4E4E6; --fig-ink:#C9431A; --fig-line:#D3D3D6; }
+.fig-seedly{ --fig:#C4ECE7; --fig-ink:#1A7A6F; --fig-line:#C9E9E6; }
+.fig-lls{ --fig:#C9DCE4; --fig-ink:#005072; --fig-line:#B9CDD6; }
+.cs-section :is(.heat-wrap,.bars,.persona-grid,.affinity-map,.hmw-grid,.journey-steps,.voice-moments,.term-table,.stat-row,.sw-map,.sw-details,.sw-evo,.proto-demos,.scroll-demo-wrap,.gm-two,.gm-stage){
+  --paper-alt:#fff; --paper:#fff; --moss-dark:var(--fig-ink); --moss:var(--fig-ink); --line:var(--fig-line); --ink-soft:#4B4F55;
+  box-sizing:border-box; margin:32px 0; padding:28px; background:var(--fig); border:0; border-radius:16px;
 }
-.cs-fig > .heat-wrap, .cs-fig > .bars, .cs-fig > .persona-grid, .cs-fig > .affinity-map, .cs-fig > .hmw-grid, .cs-fig > .journey-steps, .cs-fig > .voice-moments, .cs-fig > .term-table, .cs-fig > .stat-row, .cs-fig > .sw-map, .cs-fig > .sw-details, .cs-fig > .sw-evo{ margin-top:0; margin-bottom:0; }
-.cs-section .journey-steps, .cs-section .voice-moments, .cs-section .term-table{ padding:12px; }
-.cs-section .journey-step, .cs-section .voice-moment{ background:#fff; }
-.cs-section .persona-card{ background:var(--paper-alt); }
-.cs-section .cs-fig figcaption{ margin-top:18px; }
+/* tables and charts: a white sheet inside a colored mat */
+.cs-section :is(.heat-wrap,.bars,.voice-moments,.term-table){ background:#fff; border:16px solid var(--fig); border-radius:20px; padding:20px; }
+.cs-section :is(.voice-moments,.term-table){ padding:6px; }
+.cs-section .term-head{ background:var(--fig); }
+.cs-section .bar-row:not(.is-key) i{ background:var(--fig-line); }
+.cs-section .persona-card{ background:#fff; }
+.cs-section .journey-steps{ gap:12px; }
+.cs-section .journey-step{ background:#fff; border:0; border-radius:10px; }
+.cs-fig > :is(.heat-wrap,.bars,.persona-grid,.affinity-map,.hmw-grid,.journey-steps,.voice-moments,.term-table,.stat-row,.sw-map,.sw-details,.sw-evo,.proto-demos,.scroll-demo-wrap,.gm-two,.gm-stage){ margin-top:0 !important; margin-bottom:0 !important; }
+.cs-section .cs-fig figcaption{ margin-top:14px; }
+.cs-section .journey-steps + .journey-row-label{ margin-top:28px !important; }
 @media (min-width:960px){
-  .cs-section .heat-wrap, .cs-section .bars, .cs-section .persona-grid, .cs-section .affinity-map, .cs-section .hmw-grid, .cs-section .journey-steps, .cs-section .voice-moments, .cs-section .term-table, .cs-section .stat-row, .cs-section .sw-map, .cs-section .sw-details, .cs-section .sw-evo{ margin-left:-64px; margin-right:-64px; }
+  .cs-section :is(.heat-wrap,.bars,.persona-grid,.affinity-map,.hmw-grid,.journey-steps,.voice-moments,.term-table,.stat-row,.sw-map,.sw-details,.sw-evo,.proto-demos,.scroll-demo-wrap,.gm-two,.gm-stage){ margin-left:-64px; margin-right:-64px; }
 }
 @media (max-width:640px){
-  .cs-section .heat-wrap, .cs-section .bars, .cs-section .persona-grid, .cs-section .affinity-map, .cs-section .hmw-grid, .cs-section .journey-steps, .cs-section .voice-moments, .cs-section .term-table, .cs-section .stat-row, .cs-section .sw-map, .cs-section .sw-details, .cs-section .sw-evo{ padding:18px; }
+  .cs-section :is(.heat-wrap,.bars,.persona-grid,.affinity-map,.hmw-grid,.journey-steps,.voice-moments,.term-table,.stat-row,.sw-map,.sw-details,.sw-evo,.proto-demos,.scroll-demo-wrap,.gm-two,.gm-stage){ padding:16px; }
+  .cs-section :is(.heat-wrap,.bars,.voice-moments,.term-table){ border-width:10px; border-radius:16px; padding:12px; }
+  .cs-section :is(.voice-moments,.term-table){ padding:0; }
 }
-.cs-section .journey-steps + .journey-row-label{ margin-top:28px !important; }
+/* screens, sketches and photos get the same colored backing */
+[class^="fig-"] .carousel-slide{ background:var(--fig); border:0; border-radius:16px; }
+[class^="fig-"] .cs-fig .carousel-slide img{ border-radius:8px; }
+.cs-section :is(.proto-demos,.scroll-demo-wrap){ padding-top:36px; padding-bottom:32px; }
+@media (min-width:860px){ .proto-demos{ flex-direction:row; justify-content:center; align-items:flex-start; } }
+.fig-tacc .gm-four{ padding:clamp(16px,2.6vw,32px); background:var(--fig); border-radius:16px; --ink-soft:#4B4F55; }
+.fig-tacc .gm-mon::before{ background:linear-gradient(#8E9BAF,#A9B5C7); }
+.fig-tacc .gm-mon::after{ border-bottom-color:#8593A9; }
+.fig-tacc .gm-stage .gm-mon{ margin-bottom:64px; }
+/* phones: put each label above its bar so the bars have room */
+@media (max-width:640px){
+  .bar-row{ grid-template-columns:1fr 24px; gap:4px 12px; }
+  .bar-row > :first-child{ grid-column:1 / -1; }
+}
+
+/* ---------- Visuals built from each project's own interface ---------- */
+/* Sure Walk: white app screen, pale cards with thin borders, navy pills, orange button, ride tracker */
+.fig-surewalk .cs-section :is(.persona-grid,.affinity-map,.hmw-grid,.journey-steps,.stat-row,.voice-moments,.term-table,.sw-map,.sw-details,.sw-evo){
+  --paper-alt:#F9FAFC; --ink:#101525; --ink-soft:#555B68; background:#fff; border:16px solid var(--fig); border-radius:22px; padding:24px; font-family:'Geist','Archivo',sans-serif;
+}
+.fig-surewalk .cs-section :is(.stat-card,.persona-card,.affinity-note,.sw-node,.sw-call){ background:#F9FAFC; border:1px solid #E5E8EE; border-radius:12px; transform:none; box-shadow:0 1px 3px rgba(16,21,37,.05); }
+.fig-surewalk .cs-section :is(.persona-card h4,.affinity-col h4,.sw-map-label,.stat-num,.journey-row-label){ font-family:'Geist','Archivo',sans-serif; text-transform:none; letter-spacing:0; }
+.fig-surewalk .cs-section :is(.affinity-col h4,.sw-map-label,.sw-evo .journey-row-label){ font-size:15px; font-weight:600; color:#101525; }
+.fig-surewalk .cs-section .sw-node.is-rider{ background:#B25E22; border-color:#B25E22; }
+.fig-surewalk .cs-section .sw-call.is-weak{ border:1.5px dashed #B25E22; }
+.fig-surewalk .cs-section .sw-arrow{ color:#101525; }
+.fig-surewalk .cs-section .hmw-card{ background:#F9FAFC; border:1px solid #E5E8EE; border-radius:12px; }
+.fig-surewalk .cs-section .hmw-card p{ color:#101525; }
+.fig-surewalk .cs-section .hmw-tag{ display:inline-block; padding:4px 11px; border-radius:999px; background:#101525; color:#fff; opacity:1; letter-spacing:.02em; }
+.fig-surewalk .cs-section .voice-label{ color:#101525; text-transform:none; letter-spacing:0; font-size:15px; }
+.fig-surewalk .cs-section .voice-msg{ justify-self:start; margin:0; padding:10px 18px; border-radius:20px; background:#101525; color:#fff; font-size:14.5px; }
+.fig-surewalk .cs-section :is(.voice-moments,.term-table){ padding:8px; }
+.fig-surewalk .cs-section .term-head{ background:#F9FAFC; }
+.fig-surewalk .cs-section .term-head span{ color:#101525 !important; text-transform:none; letter-spacing:0; font-size:13px; }
+/* the journey reads like the app's Received / En Route / Arrived tracker */
+.fig-surewalk .cs-section .journey-steps{ gap:0; }
+.fig-surewalk .cs-section .journey-step{ padding:4px 16px 4px 0; border-radius:0; background:none; }
+.fig-surewalk .cs-section .journey-step .step-num{ position:relative; z-index:1; width:34px; height:34px; font-size:14px; background:#101525; color:#fff; }
+.fig-surewalk .cs-section .journey-step:not(:last-child)::before{ content:""; position:absolute; top:20px; left:34px; right:0; height:2px; background:#101525; }
+
+/* Longhorn Life Sciences: cards with a solid header bar, navy buttons */
+.fig-lls .cs-section :is(.persona-grid,.affinity-map,.journey-steps,.stat-row){ --ink-soft:#40484D; font-family:'Inter','Archivo',sans-serif; }
+.fig-lls .cs-section :is(.stat-card,.affinity-note,.journey-step,.persona-card){ border:1px solid #B9CDD6; border-radius:16px; transform:none; }
+.fig-lls .cs-section .persona-card{ padding:0 0 18px; overflow:hidden; }
+.fig-lls .cs-section .persona-card h4{ margin:0 0 12px; padding:12px 18px; background:#005072; color:#fff; font-family:inherit; }
+.fig-lls .cs-section .persona-card p{ padding:0 18px; }
+.fig-lls .cs-section .affinity-col h4{ padding:9px 12px; border-radius:16px; background:#005072; color:#fff; font-family:inherit; font-size:12.5px; text-transform:none; letter-spacing:0; text-align:center; }
+.fig-lls .cs-section .stat-num{ font-family:inherit; font-weight:700; }
+
+/* Seedly: gradient banner behind white dashboard tiles with a tinted corner */
+.fig-seedly .cs-section .stat-row{ background:linear-gradient(100deg,#61BFB3,#7BD4C7 55%,#BEECE5); font-family:'Roboto','Archivo',sans-serif; }
+.fig-seedly .cs-section .stat-card{ position:relative; overflow:hidden; border:0; border-radius:14px; }
+.fig-seedly .cs-section .stat-card::after{ content:""; position:absolute; top:0; right:0; width:46px; height:46px; border-bottom-left-radius:46px; background:#FDEFE0; }
+.fig-seedly .cs-section .stat-card:nth-child(even)::after{ background:#DDF3F0; }
+.fig-seedly .cs-section .stat-num{ font-family:inherit; font-weight:400; }
+
+/* TACC: dialogue boxes with a taped-on name tag, yellow buttons, order-ticket tables */
+.fig-tacc .cs-section :is(.persona-card,.stat-card,.journey-step){ border:0; border-radius:16px; box-shadow:5px 6px 0 #75618F; }
+.fig-tacc .cs-section :is(.persona-grid,.stat-row,.journey-steps){ gap:22px; padding:32px 34px 36px 28px; --ink:#4A2A12; --ink-soft:#5A463A; }
+.fig-tacc .cs-section .journey-steps{ overflow:visible; }
+.fig-tacc .cs-section .persona-grid{ row-gap:34px; padding-top:42px; }
+.fig-tacc .cs-section .persona-card{ padding-top:32px; }
+.fig-tacc .cs-section .persona-card h4{ position:absolute; top:-15px; left:16px; margin:0; padding:6px 14px; border-radius:4px; background:#FBC965; color:#5F3617; transform:rotate(-2deg); }
+.fig-tacc .cs-section .journey-step .step-num{ width:30px; height:28px; border-radius:4px; background:#FBC965; color:#5F3617; font-size:14px; box-shadow:2px 3px 0 #4A3A3A; }
+.fig-tacc .cs-section .codebook{ --ink:#4A2A12; --ink-soft:#5A463A; border-collapse:separate; border-spacing:0; }
+.fig-tacc .cs-section .codebook :is(th,td){ padding-left:14px; border-bottom:0; }
+.fig-tacc .cs-section .codebook thead th{ background:#FBC965; color:#5F3617; font-weight:600; }
+.fig-tacc .cs-section .codebook tbody tr:nth-child(odd) > *{ background:#FFF7C5; }
+.fig-tacc .cs-section .heat-wrap{ padding:0; }
+@media (max-width:640px){
+  .fig-surewalk .cs-section :is(.persona-grid,.affinity-map,.hmw-grid,.journey-steps,.stat-row,.voice-moments,.term-table,.sw-map,.sw-details,.sw-evo){ border-width:10px; border-radius:18px; padding:14px; }
+  .fig-surewalk .cs-section .journey-step{ display:grid; grid-template-columns:34px 1fr; gap:14px; padding:0 0 22px; }
+  .fig-surewalk .cs-section .journey-step:last-child{ padding-bottom:0; }
+  .fig-surewalk .cs-section .journey-step:not(:last-child)::before{ top:34px; bottom:0; left:16px; right:auto; width:2px; height:auto; }
+  .fig-tacc .cs-section :is(.persona-grid,.stat-row,.journey-steps){ padding:18px 22px 24px 16px; }
+  .fig-tacc .cs-section .persona-grid{ padding-top:32px; }
+}
+
+/* Chinese Platforms: the team's slides, with light gray, orange-red accents and rounded pills */
+.pt-hero, .fig-trust .cs-section .stat-row, .fig-trust .cs-section .pt-themes{
+  background:radial-gradient(circle at 100% 100%, transparent 0, #E4E4E6 340px), repeating-linear-gradient(#F0672F 0 2px, #E4E4E6 2px 7px);
+}
+.pt-hero{ display:flex; flex-wrap:wrap; justify-content:center; gap:32px clamp(28px,5vw,64px); padding:clamp(28px,5vw,60px) 24px; border-radius:16px; }
+.pt-hero > div{ text-align:center; }
+.pt-hero > div > div{ display:flex; justify-content:center; gap:16px; margin-top:18px; }
+.pt-hero span{ display:inline-block; padding:6px 18px; border:1.5px solid #1D1D1F; border-radius:999px; background:#EFEFF0; color:#1D1D1F; font-size:14px; font-weight:600; }
+.pt-hero > div:nth-child(odd) span{ background:#E8582E; color:#1D1D1F; }
+.pt-hero img{ display:block; width:clamp(56px,7.4vw,92px); height:auto; border-radius:22%; box-shadow:0 10px 18px -8px rgba(0,0,0,.35); }
+.cs-section .pt-themes{ box-sizing:border-box; display:flex; justify-content:center; padding:32px 24px; border-radius:16px; }
+.pt-themes div{ box-sizing:border-box; display:flex; align-items:center; justify-content:center; width:250px; aspect-ratio:1; padding:0 44px; border:1.5px solid #1D1D1F; border-radius:50%; background:rgba(255,255,255,.72); color:#1D1D1F; font-weight:600; font-size:15px; line-height:1.35; text-align:center; }
+.pt-themes div + div{ margin-left:-26px; }
+.pt-themes div:nth-child(2){ background:rgba(232,88,46,.9); }
+.fig-trust .cs-section .stat-card{ border:0; border-radius:14px; }
+.fig-trust .cs-section .heat tbody th{ white-space:nowrap; }
+.fig-trust .cs-section .heat tbody th img{ display:inline-block; width:24px; height:24px; margin-right:9px; border-radius:6px; vertical-align:middle; }
+.fig-trust .cs-section .slope{ --moss-dark:#1D1D1F; }
+.fig-trust .cs-section .bar-row:not(.is-key) i{ background:#A9A9AD; }
+.fig-trust .cs-section .bar-row i{ border-radius:999px; }
+.fig-trust .cs-section .codebook thead th{ color:#1D1D1F; font-weight:600; border-bottom:2px solid #E8582E; }
+@media (min-width:960px){ .cs-section .pt-themes{ margin-left:-64px; margin-right:-64px; } }
+@media (max-width:640px){
+  .pt-hero img{ width:58px; }
+  .cs-section .pt-themes{ flex-direction:column; align-items:center; }
+  .pt-themes div{ width:200px; padding:0 32px; }
+  .pt-themes div + div{ margin:-22px 0 0; }
+}
+/* phones: image panels fit the image instead of leaving empty color above and below */
+@media (max-width:760px){
+  [class^="fig-"] .carousel-slide{ min-height:0; padding:20px 14px; }
+}
+/* Seedly hero: one screen standing in a landscape like the app's garden */
+.sd-hero{ position:relative; overflow:hidden; display:flex; justify-content:center; padding:44px 20px 40px; border-radius:16px; }
+.sd-hero svg{ position:absolute; inset:0; width:100%; height:100%; }
+.sd-hero img{ position:relative; display:block; width:min(250px,56vw); height:auto; box-sizing:border-box; border:11px solid #14181f; border-radius:38px; background:#14181f; box-shadow:0 22px 34px -14px rgba(30,70,40,.5); }
+@media (max-width:640px){ .sd-hero{ padding:28px 16px 26px; } }
+/* a phone showing one screen, no scrolling */
+.scroll-demo.is-still::after{ content:none; }
+.scroll-demo.is-still img, [class^="fig-"] .carousel-slide .scroll-demo img{ animation:none; width:calc(100% + 2px); max-width:none; max-height:none; height:auto; margin:-1px 0 0 -1px; border-radius:0; }
+.carousel-slide.has-phone{ box-sizing:border-box; min-height:0; padding:40px 16px; }

@@ -5,28 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sure Walk App | Sheena Vaghela</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF8F1'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' fill='%234A6642' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles.css?v=30">
 <style>
-  .sw-hero{ display:flex; justify-content:center; gap:clamp(12px,4vw,48px); padding:clamp(24px,5vw,60px) clamp(14px,4vw,48px); background:#F0D8C1; border-radius:14px; }
-  .sw-hero img, .sw-evo img{ display:block; min-width:0; border:clamp(3px,.6vw,7px) solid #14181f; border-radius:clamp(14px,2.6vw,30px); background:#fff; box-shadow:0 22px 34px -16px rgba(20,24,31,.4); }
-  .sw-hero img{ width:min(29%,250px); height:auto; }
-  .sw-hero img:nth-child(2){ translate:0 clamp(8px,1.6vw,20px); }
-  .sw-sketch{ display:block; width:100%; height:auto; border-radius:14px; }
+  .sw-hero{ position:relative; overflow:hidden; display:flex; justify-content:center; padding:clamp(28px,4vw,44px) 20px; border-radius:16px; }
+.sw-hero svg{ position:absolute; inset:0; width:100%; height:100%; }
+.sw-route-narrow{ display:none; }
+@media (max-width:640px){ .sw-route-wide{ display:none; } .sw-route-narrow{ display:block; } }
+  .sw-hero img, .sw-evo img{ display:block; min-width:0; border:clamp(7px,.9vw,11px) solid #14181f; border-radius:clamp(24px,3vw,38px); background:#fff; box-shadow:0 22px 34px -16px rgba(20,24,31,.4); }
+  .sw-hero img{ position:relative; box-sizing:border-box; width:min(250px,56vw); height:auto; border-width:11px; border-radius:38px; }
+    .sw-sketch{ display:block; width:100%; height:auto; border-radius:14px; }
   .sw-map-label{ display:block; margin:0 0 12px; font-size:12px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--moss-dark); }
   .sw-map-row{ display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; gap:10px; align-items:stretch; margin-bottom:30px; }
   .sw-node, .sw-call{ padding:16px 14px; border-radius:10px; background:var(--paper-alt); font-size:13px; line-height:1.45; color:var(--ink-soft); }
   .sw-node strong, .sw-call strong{ display:block; margin-bottom:4px; font-size:14px; line-height:1.3; color:var(--ink); }
-  .sw-node.is-rider{ background:#F0D8C1; }
+  .sw-node.is-rider{ background:var(--moss-dark); color:#fff; }
+  .sw-node.is-rider strong{ color:#fff; }
   .sw-arrow{ align-self:center; font-size:20px; color:var(--moss-dark); }
   .sw-calls{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-  .sw-call{ background:none; border:1.5px solid var(--moss); }
-  .sw-call.is-weak{ border:1.5px dashed #B4552E; }
+  .sw-call{ border:1.5px solid transparent; }
+  .sw-call.is-weak{ border:1.5px dashed var(--moss-dark); }
   .sw-details{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
   .sw-details img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:10px; }
   .sw-details p, .sw-evo p{ margin:12px 0 0; font-size:13.5px; line-height:1.45; color:var(--ink-soft); }
   .sw-details strong{ display:block; color:var(--ink); }
   .sw-evo{ display:grid; grid-template-columns:minmax(0,260px) auto minmax(0,260px); justify-content:center; gap:clamp(12px,4vw,44px); }
   .sw-evo img{ width:100%; height:auto; aspect-ratio:600/1300; object-fit:cover; }
+  .sw-evo > div:last-child img{ box-sizing:border-box; aspect-ratio:auto; }
   .sw-evo > div:first-child img{ border:0; border-radius:12px; box-shadow:none; }
   @media (max-width:640px){
     .sw-map-row, .sw-calls, .sw-details{ grid-template-columns:1fr; }
@@ -34,7 +38,7 @@
   }
 </style>
 </head>
-<body>
+<body class="fig-surewalk">
 
 <header class="site">
   <div class="nav">
@@ -73,9 +77,29 @@
   <section class="hero-visual">
     <div class="wrap">
       <div class="sw-hero">
-        <img src="images/surewalk-proto-home-01.jpg" alt="Sure Walk home screen with the map, a 15 minute wait, and the Book a ride panel">
-        <img src="images/surewalk-proto-home-05.jpg" alt="Ride details screen with the ride en route, 2 minutes away">
-        <img src="images/surewalk-proto-group-04.jpg?v=2" alt="Group ride screen with a group leader and one added rider">
+        <svg viewBox="0 0 1052 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="1052" height="600" fill="#E6EAF1"/>
+          <path fill="#FBE9D3" d="M0 0h236v176H0zM120 330h150v120H120z"/>
+          <path fill="#C5E8CF" d="M806 300c70-24 150-6 166 50s-30 116-104 112-104-40-100-86 6-64 38-76zM322 40h52v150h-52z"/>
+          <path fill="none" stroke="#A9DDEA" stroke-width="13" stroke-linecap="round" d="M760-20c-40 90 50 130 20 220s-70 150-20 220 10 120 40 200"/>
+          <g fill="none" stroke="#fff" stroke-linecap="round">
+            <g stroke-width="11"><path d="M-20 90 1072 130M-20 176l640 24M-20 262l640 26 452 6M60-20 30 620M150-20l-34 640M410-20l-30 640M500-20l-26 640M590-20l-20 640M680-20l-14 640M890-20l-10 640M985-20l-6 640M-20 540l1092 40"/></g>
+            <g stroke-width="25"><path d="M266-20 226 620M-20 330C240 380 560 470 1072 500"/></g>
+          </g>
+          <g class="sw-route-wide">
+            <path d="M172 182 256 185 236 384C420 420 640 466 884 487L888 212" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M172 182 256 185 236 384C420 420 640 466 884 487L888 212" fill="none" stroke="#101525" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <g transform="translate(172 182)"><circle r="38" fill="#B25E22" opacity=".28"/><circle r="20" fill="#fff"/><circle r="15" fill="#B25E22"/></g>
+            <g transform="translate(888 212)"><circle r="38" fill="#BFE3E8"/><path d="M0 22C-9 11-15 4-15-5a15 15 0 0 1 30 0C15 4 9 11 0 22z" fill="#245C85"/><circle cy="-5" r="5.5" fill="#BFE3E8"/></g>
+          </g>
+          <g class="sw-route-narrow">
+            <path d="M352 500 352 412C480 440 590 458 700 472L700 118" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M352 500 352 412C480 440 590 458 700 472L700 118" fill="none" stroke="#101525" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <g transform="translate(352 500) scale(.68)"><circle r="38" fill="#B25E22" opacity=".28"/><circle r="20" fill="#fff"/><circle r="15" fill="#B25E22"/></g>
+            <g transform="translate(700 118) scale(.68)"><circle r="38" fill="#BFE3E8"/><path d="M0 22C-9 11-15 4-15-5a15 15 0 0 1 30 0C15 4 9 11 0 22z" fill="#245C85"/><circle cy="-5" r="5.5" fill="#BFE3E8"/></g>
+          </g>
+        </svg>
+        <img src="images/surewalk-proto-home-05.jpg" width="600" height="1300" alt="Ride details screen with the ride en route, 2 minutes away">
       </div>
     </div>
   </section>

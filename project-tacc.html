@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TACC Restaurant Game | Sheena Vaghela</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF8F1'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='34' fill='%234A6642' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles.css?v=30">
 <style>
 .gm-four{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
 .gm-four figure, .gm-two figure{ margin:0; }
@@ -27,7 +27,7 @@
 .gm-two{ align-items:start; }
 </style>
 </head>
-<body>
+<body class="fig-tacc">
 
 <header class="site">
   <div class="nav">
@@ -67,9 +67,9 @@
     <div class="wrap">
       <div class="gm-four">
         <figure><span class="gm-mon"><img src="images/tacc-cashier.webp" alt="Cashier screen: a customer order and a ticket with type and number dropdowns"></span><figcaption><strong>Cashier</strong>Variables</figcaption></figure>
-        <figure><span class="gm-mon"><img src="images/tacc-stocker-sort.webp" alt="Stocker screen: dragging tomatoes onto a conveyor belt in order"></span><figcaption><strong>Stocker</strong>Sorting</figcaption></figure>
+        <figure><span class="gm-mon"><img src="images/tacc-stocker-sort.webp?v=2" alt="Stocker screen: dragging tomatoes onto a conveyor belt in order"></span><figcaption><strong>Stocker</strong>Sorting</figcaption></figure>
         <figure><span class="gm-mon"><img src="images/tacc-chef.webp" alt="Chef screen: three pieces of cheese with different amounts above a half-built burger"></span><figcaption><strong>Chef</strong>Stacks</figcaption></figure>
-        <figure><span class="gm-mon"><img src="images/tacc-dishwasher.webp" alt="Dishwasher screen: three hands washing three plates at once"></span><figcaption><strong>Dishwasher</strong>Parallel processing</figcaption></figure>
+        <figure><span class="gm-mon"><img src="images/tacc-dishwasher.webp?v=2" alt="Dishwasher screen: three hands washing three plates at once"></span><figcaption><strong>Dishwasher</strong>Parallel processing</figcaption></figure>
       </div>
     </div>
   </section>
@@ -118,12 +118,12 @@
       <p class="cs-lead">Chef Jojo walks you through your first day on the job.</p>
       <p>The screen dims everything except the part you need, and you try the real action as you go. If you’d rather jump in, you can skip it.</p>
       <figure class="cs-fig gm-one">
-        <span class="gm-mon"><img src="images/tacc-cashier-tutorial.webp" alt="Cashier tutorial with the order ticket highlighted and the rest of the screen dimmed"></span>
+        <div class="gm-stage"><span class="gm-mon"><img src="images/tacc-cashier-tutorial.webp" alt="Cashier tutorial with the order ticket highlighted and the rest of the screen dimmed"></span></div>
         <figcaption><span class="cs-fignum">Fig. 3</span> The cashier tutorial highlights only the order ticket.</figcaption>
       </figure>
       <p>For the dishwasher, the tutorial lets the problem show up first. More dirty plates appear than one person can clean, and then Chef Jojo points to a button called Parallelize. You feel why you need it before you learn what it’s called.</p>
       <figure class="cs-fig">
-        <div class="gm-two"><span class="gm-mon"><img src="images/tacc-dish-tutorial.webp" alt="Dishwasher tutorial introducing the Parallelize button"></span><span class="gm-mon"><img src="images/tacc-dish-hands.webp" alt="Three hands washing three plates at the same time"></span></div>
+        <div class="gm-two"><span class="gm-mon"><img src="images/tacc-dish-tutorial.webp?v=2" alt="Dishwasher tutorial introducing the Parallelize button"></span><span class="gm-mon"><img src="images/tacc-dish-hands.webp?v=2" alt="Three hands washing three plates at the same time"></span></div>
         <figcaption><span class="cs-fignum">Fig. 4</span> One hand can’t keep up, so you add more.</figcaption>
       </figure>
     </section>
@@ -134,7 +134,7 @@
       <p>The early version had the plates, the hands, and the Parallelize button on a plain gray screen. You could tell what to do, but not where you were.</p>
       <p>I designed the backgrounds for the dishwasher screens: a big window, a tiled wall, and a wooden counter to wash at.</p>
       <figure class="cs-fig">
-        <div class="gm-two"><img src="images/tacc-dish-before.webp" alt="Early dishwasher screen with plates and a hand on a plain gray background"><span class="gm-mon"><img src="images/tacc-dish-after.webp" alt="Finished dishwasher screen with a window, tiled wall, and wooden counter behind the plates"></span></div>
+        <div class="gm-two"><img src="images/tacc-dish-before.webp" alt="Early dishwasher screen with plates and a hand on a plain gray background"><span class="gm-mon"><img src="images/tacc-dish-after.webp?v=2" alt="Finished dishwasher screen with a window, tiled wall, and wooden counter behind the plates"></span></div>
         <figcaption><span class="cs-fignum">Fig. 5</span> The same screen, before and after I designed the background.</figcaption>
       </figure>
     </section>
@@ -144,7 +144,7 @@
       <p class="cs-lead">A mistake should tell you what to try next.</p>
       <p>Each role shows you what went wrong in its own way.</p>
       <figure class="cs-fig">
-        <div class="gm-two"><span class="gm-mon"><img src="images/tacc-cashier-error.webp" alt="The customer says: No, I said 13 oz. of Onion, and only the onion row stays bright"></span><span class="gm-mon"><img src="images/tacc-stocker.webp" alt="Two of four tomatoes are correct, with a Try Again button"></span></div>
+        <div class="gm-two"><span class="gm-mon"><img src="images/tacc-cashier-error.webp" alt="The customer says: No, I said 13 oz. of Onion, and only the onion row stays bright"></span><span class="gm-mon"><img src="images/tacc-stocker.webp?v=2" alt="Two of four tomatoes are correct, with a Try Again button"></span></div>
         <figcaption><span class="cs-fignum">Fig. 6</span> The customer repeats what you missed. The stocker’s tomatoes get a green check or a red X.</figcaption>
       </figure>
       <p class="cs-question">But if the game always tells you the answer, did you learn it?</p>
@@ -165,7 +165,7 @@
       </div>
       <p>Dishwashing has no answer to submit, so you score by how many plates you clean before the next batch shows up.</p>
       <figure class="cs-fig gm-one">
-        <span class="gm-mon"><img src="images/tacc-score.webp" alt="Final score screen: 95 coins with a Good Job star"></span>
+        <div class="gm-stage"><span class="gm-mon"><img src="images/tacc-score.webp" alt="Final score screen: 95 coins with a Good Job star"></span></div>
         <figcaption><span class="cs-fignum">Fig. 8</span> The final score, printed like a receipt.</figcaption>
       </figure>
     </section>
